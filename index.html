@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassine El Amrani — Artiste 3D &amp; développeur créatif</title>
+<meta name="description" content="CGI, motion et webGL à Casablanca. Des images qui restent en tête, pour des marques qui préfèrent être remarquées que likées.">
+<meta name="theme-color" content="#0d0d0b">
+
+<!-- TODO(you): swap canonical + OG URLs and og:image for your real domain / share image -->
+<link rel="canonical" href="https://yassine-elamrani.studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yassine El Amrani">
+<meta property="og:title" content="Yassine El Amrani — Artiste 3D &amp; développeur créatif">
+<meta property="og:description" content="CGI, motion et webGL à Casablanca. Des images qui restent en tête.">
+<meta property="og:url" content="https://yassine-elamrani.studio/">
+<meta property="og:image" content="https://picsum.photos/seed/ye-og/1200/630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23ece7dd' text-anchor='middle'%3EY%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='%23ff5a26'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://picsum.photos">
+<!-- Display: Clash Display (Fontshare) · Text: Satoshi (Fontshare) · Labels: JetBrains Mono (Google) -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0d0d0b;
+  --bg-2:#131311;
+  --bg-3:#1a1a17;
+  --ink:#ece7dd;
+  --muted:#a39d91;
+  --faint:#6f6a60;
+  --line:rgba(236,231,221,.16);
+  --line-2:rgba(236,231,221,.08);
+  --accent:#ff5a26;          /* the one accent — used sparingly */
+  --accent-soft:#ff7d4d;
+  --ease:cubic-bezier(.22,1,.36,1);   /* the one easing curve, reused everywhere */
+  --nav-h:72px;
+  --pad:clamp(1.25rem,5vw,4.5rem);
+  --font-display:"Clash Display","Archivo","Space Grotesk",sans-serif;
+  --font-text:"Satoshi","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--font-text);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#141310}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#111;
+  padding:.6rem 1rem;font-family:var(--font-mono);font-size:.8rem;
+  transition:transform .35s var(--ease);
+}
+.skip-link:focus{transform:translateY(4.8rem)}
+
+.mono{
+  font-family:var(--font-mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.wrap{padding-inline:var(--pad);max-width:1920px;margin-inline:auto}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ NAV ============ */
+.site-nav{
+  position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;
+  display:flex;align-items:center;gap:2.5rem;
+  padding-inline:var(--pad);
+  background:rgba(13,13,11,.88);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s var(--ease),background .4s var(--ease);
+}
+.site-nav.scrolled{background:var(--bg);border-bottom-color:var(--line)}
+.logo{
+  font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:.35rem;margin-right:auto;
+}
+.logo .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);flex:none;align-self:center}
+.logo small{font-family:var(--font-mono);font-weight:400;font-size:.62rem;letter-spacing:.16em;color:var(--muted)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:.4rem 0;position:relative;transition:color .3s var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.lang-toggle{
+  display:flex;align-items:center;gap:.55rem;background:none;border:1px solid var(--line);
+  color:var(--muted);cursor:pointer;padding:.5rem .85rem;border-radius:999px;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
+  transition:border-color .3s var(--ease),color .3s var(--ease);
+}
+.lang-toggle:hover{border-color:var(--ink);color:var(--ink)}
+.lang-toggle .lang-opt{opacity:.45;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.lang-toggle .lang-opt.active{opacity:1;color:var(--accent-soft)}
+.lang-toggle .lang-sep{color:var(--faint)}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:calc(var(--nav-h) + 2rem);overflow:hidden;isolation:isolate;
+}
+.hero-webgl{
+  position:absolute;z-index:-1;top:6%;right:-9%;
+  width:min(62vw,820px);aspect-ratio:1/1;cursor:grab;touch-action:pan-y;
+}
+.hero-webgl:active{cursor:grabbing}
+.hero-webgl canvas{width:100%;height:100%;display:block}
+.hero-webgl-fallback{position:absolute;inset:0;background:var(--bg-2)}
+.hero-inner{position:relative;padding-bottom:2.2rem}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;color:var(--muted);margin-bottom:1.4rem}
+.hero-eyebrow::before{content:"";width:2.6rem;height:1px;background:var(--accent)}
+.hero h1{
+  font-family:var(--font-display);font-weight:600;text-transform:uppercase;
+  font-size:clamp(3.4rem,11.5vw,11rem);line-height:.88;letter-spacing:-.015em;
+}
+.hero h1 .line{display:block}
+.hero h1 .outline{
+  color:transparent;-webkit-text-stroke:1.5px var(--ink);
+}
+.hero h1 .accent-dot{color:var(--accent);-webkit-text-stroke:0}
+.hero-sub{
+  margin-top:2rem;max-width:26rem;font-size:1.13rem;line-height:1.5;color:var(--muted);
+}
+.hero-sub strong{color:var(--ink);font-weight:700}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  border-bottom:1px solid var(--accent);padding-bottom:.45rem;
+  transition:color .3s var(--ease),gap .3s var(--ease);
+}
+.hero-cta:hover{color:var(--accent-soft);gap:1.1rem}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:.8rem 3rem;align-items:center;
+  border-top:1px solid var(--line);padding:1.1rem 0 1.3rem;color:var(--muted);
+}
+.hero-meta .avail{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink)}
+.pulse-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.45}}
+.hero-meta .spacer{margin-left:auto}
+
+/* ============ MARQUEE ============ */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-track span{
+  font-family:var(--font-display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+  font-size:1.05rem;padding-right:3.2rem;color:var(--muted);white-space:nowrap;
+}
+.marquee-track b{color:var(--accent);font-weight:500}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS COMMON ============ */
+section{padding-block:clamp(5rem,11vw,9.5rem)}
+.sec-head{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:clamp(2.6rem,6vw,5rem)}
+.sec-head .index{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;color:var(--accent-soft)}
+.sec-head h2{
+  font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;
+  font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1;
+}
+.sec-head .side-note{margin-left:auto;color:var(--muted);max-width:15rem;text-align:right;font-size:.92rem;line-height:1.5}
+.rule{border:0;border-top:1px solid var(--line)}
+
+/* ============ SELECTED WORK ============ */
+/* Deliberately broken grid: widths + offsets change per row, never a neat 2-col matrix. */
+.work-list{display:flex;flex-direction:column;gap:clamp(4rem,8vw,7.5rem)}
+.project{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:end}
+.project:nth-child(1) .project-media{grid-column:1/9}
+.project:nth-child(1) .project-info{grid-column:9/13}
+.project:nth-child(2) .project-media{grid-column:5/13}
+.project:nth-child(2) .project-info{grid-column:1/5;order:-1;padding-bottom:2rem}
+.project:nth-child(3) .project-media{grid-column:1/8}
+.project:nth-child(3) .project-info{grid-column:8/13}
+.project:nth-child(4) .project-media{grid-column:6/13}
+.project:nth-child(4) .project-info{grid-column:1/6;order:-1;padding-bottom:2rem}
+.project:nth-child(5) .project-media{grid-column:2/10}
+.project:nth-child(5) .project-info{grid-column:10/13}
+
+.project-media{perspective:1100px}          /* 3D CSS tilt stage */
+.project-tilt{transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.project-media a{display:block}
+.project-media figure{overflow:hidden;background:var(--bg-2);aspect-ratio:4/3}
+.project:nth-child(2) figure{aspect-ratio:16/10}
+.project:nth-child(4) figure{aspect-ratio:16/11}
+.project-media img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) contrast(1.05);
+  transform:scale(1.001);
+  transition:transform .8s var(--ease),filter .8s var(--ease);
+}
+/* The one hover language, kept consistent on every card: image settles in colour + pushes in, arrow moves. */
+.project:hover .project-media img{transform:scale(1.06);filter:grayscale(.25) contrast(1.02)}
+.project-info{padding-top:1.2rem}
+.project-no{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent-soft)}
+.project-title{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(1.7rem,2.6vw,2.4rem);
+  line-height:1.05;margin:.55rem 0 .7rem;display:flex;align-items:center;gap:.6rem;
+}
+.project-title .arrow{
+  color:var(--accent);font-size:.85em;transition:transform .45s var(--ease);flex:none;
+}
+.project:hover .project-title .arrow{transform:translateX(8px)}
+.project-desc{color:var(--muted);font-size:1rem;max-width:24rem;line-height:1.55}
+.project-meta{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.1rem;padding-top:1rem;
+  border-top:1px solid var(--line-2);color:var(--faint);
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
+}
+
+/* ============ SERVICES ============ */
+.services{background:var(--bg-2);border-block:1px solid var(--line)}
+.svc-list{list-style:none;border-bottom:1px solid var(--line)}
+.svc{
+  display:grid;grid-template-columns:[no]3.5rem [title]1.2fr [desc]1fr [tags]auto;
+  gap:1.2rem 2rem;align-items:baseline;
+  padding:2.1rem .6rem;border-top:1px solid var(--line);
+  transition:background .4s var(--ease),padding-left .45s var(--ease);
+}
+.svc:hover{background:var(--bg-3);padding-left:1.4rem}
+.svc-no{font-family:var(--font-mono);font-size:.8rem;color:var(--faint);transition:color .3s var(--ease)}
+.svc:hover .svc-no{color:var(--accent-soft)}
+.svc h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.08}
+.svc p{color:var(--muted);font-size:1rem;line-height:1.55;max-width:26rem}
+.svc-tags{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:right;line-height:2}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:start}
+.about-portrait{grid-column:1/5;position:relative}
+.about-portrait figure{overflow:hidden;background:var(--bg-2);aspect-ratio:4/5}
+.about-portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.about-portrait figcaption{margin-top:.8rem;color:var(--faint)}
+.about-portrait::after{ /* offset frame — a second deliberate grid-break */
+  content:"";position:absolute;inset:0;transform:translate(14px,14px);
+  border:1px solid var(--line);z-index:-1;height:calc(100% - 2rem);
+}
+.about-text{grid-column:6/13}
+.about-lead{
+  font-family:var(--font-display);font-weight:500;font-size:clamp(1.6rem,3.1vw,2.6rem);
+  line-height:1.22;max-width:22ch;
+}
+.about-lead em{font-style:normal;color:var(--accent-soft)}
+.about-body{color:var(--muted);max-width:34rem;margin-top:1.8rem;font-size:1.05rem;line-height:1.65}
+.about-lists{margin-top:3rem;border-top:1px solid var(--line)}
+.about-row{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--line-2)}
+.about-row dt{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:.35rem}
+.about-row dd{color:var(--ink);font-size:1rem;line-height:1.7}
+.about-row dd span{color:var(--muted)}
+.about-row dd i{font-style:normal;color:var(--accent);margin:0 .4rem}
+
+/* ============ FOOTER / CONTACT ============ */
+footer{border-top:1px solid var(--line);padding-top:clamp(4.5rem,9vw,8rem);overflow:hidden}
+.footer-big{display:block;width:fit-content;max-width:100%}
+.footer-big .fb-line{
+  display:block;font-family:var(--font-display);font-weight:600;text-transform:uppercase;
+  font-size:clamp(3rem,10.5vw,10rem);line-height:.92;letter-spacing:-.015em;
+  transition:color .4s var(--ease);
+}
+.footer-big:hover .fb-line{color:var(--accent)}
+.footer-big .fb-arrow{color:var(--accent);transition:transform .45s var(--ease);display:inline-block}
+.footer-big:hover .fb-arrow{transform:translate(10px,-10px)}
+.footer-mail-line{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center}
+.footer-mail{
+  font-family:var(--font-mono);font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.06em;
+  border-bottom:1px solid var(--accent);padding-bottom:.3rem;transition:color .3s var(--ease);
+}
+.footer-mail:hover{color:var(--accent-soft)}
+.footer-avail{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted)}
+.socials{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;list-style:none;margin-top:clamp(3rem,6vw,5rem)}
+.socials a{
+  font-family:var(--font-mono);
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+  display:inline-flex;gap:.45rem;align-items:baseline;transition:color .3s var(--ease);
+}
+.socials a sup{color:var(--accent);font-size:.8em;transition:transform .35s var(--ease)}
+.socials a:hover{color:var(--ink)}
+.socials a:hover sup{transform:translate(2px,-2px)}
+.footer-bar{
+  display:flex;flex-wrap:wrap;gap:.8rem 2.5rem;align-items:center;
+  border-top:1px solid var(--line);margin-top:3.5rem;padding:1.3rem 0 1.6rem;color:var(--faint);
+}
+.footer-bar .to-top{margin-left:auto;color:var(--muted);transition:color .3s var(--ease)}
+.footer-bar .to-top:hover{color:var(--accent-soft)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .hero-webgl{width:88vw;right:-30%;top:2%;opacity:.75}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .side-note{margin-left:0;text-align:left}
+  .project{grid-template-columns:1fr;gap:.4rem}
+  .project .project-media,.project .project-info{grid-column:1/-1 !important;order:initial !important;padding-bottom:0}
+  .svc{grid-template-columns:2.6rem 1fr;grid-template-rows:auto auto}
+  .svc p{grid-column:2}
+  .svc-tags{grid-column:2;text-align:left}
+  .about-portrait{grid-column:1/9}
+  .about-text{grid-column:1/-1;margin-top:2.5rem}
+  .about-row{grid-template-columns:1fr;gap:.3rem}
+}
+@media (max-width:640px){
+  /* Keep Contact reachable; the other anchors stay one scroll away on a one-pager */
+  .nav-links li:not(:last-child){display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(2.9rem,15vw,4rem)}
+  .hero-meta .spacer{margin-left:0}
+  .logo small{display:none}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .marquee{overflow-x:auto}
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#work" data-i18n="a11y.skip">Aller aux projets</a>
+
+<!-- ================= NAV ================= -->
+<header>
+  <nav class="site-nav" id="siteNav" aria-label="Navigation principale">
+    <!-- TODO(you): your name / monogram -->
+    <a class="logo" href="#top" aria-label="Yassine El Amrani — accueil">YE<span class="dot" aria-hidden="true"></span><small>EL AMRANI</small></a>
+    <ul class="nav-links">
+      <li><a href="#work" data-i18n="nav.work">Travaux</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language to English">
+      <span class="lang-opt" data-lang-opt="fr">FR</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+  <div class="hero-webgl" id="webglWrap" aria-hidden="true">
+    <div class="hero-webgl-fallback" id="webglFallback"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="hero-eyebrow mono reveal in" data-i18n="hero.eyebrow">Artiste 3D &amp; développeur créatif — Casablanca (GMT+1)</p>
+    <h1 id="heroTitle">
+      <span class="line" data-i18n="hero.l1">Je fais</span>
+      <span class="line" data-i18n="hero.l2">des images</span>
+      <span class="line outline"><span data-i18n="hero.l3">qui restent</span><span class="accent-dot">.</span></span>
+    </h1>
+    <p class="hero-sub" data-i18n-html="hero.sub">CGI, motion et WebGL pour des marques qui préfèrent être <strong>remarquées</strong> que likées.</p>
+    <a class="hero-cta" href="#work"><span data-i18n="hero.cta">Voir les projets</span><span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="wrap">
+    <div class="hero-meta mono">
+      <span class="avail"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.availability">Disponible dès janvier 2027</span></span>
+      <span><span data-i18n="hero.local">Heure locale</span> — <span class="js-clock">--:--:--</span></span>
+      <span class="spacer" data-i18n="hero.scroll">Faire défiler</span><span aria-hidden="true">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>CGI <b>·</b> Motion <b>·</b> WebGL <b>·</b> Direction créative <b>·</b> Rendu temps réel <b>·</b> Identité visuelle <b>·</b></span>
+  </div>
+</div>
+
+<!-- ================= SELECTED WORK ================= -->
+<section id="work" aria-labelledby="workTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="index">(01)</span>
+      <h2 id="workTitle" data-i18n="work.title">Travaux sélectionnés</h2>
+      <p class="side-note" data-i18n="work.note">Cinq projets, trois ans, zéro image de stock.</p>
+    </div>
+
+    <div class="work-list">
+
+      <!-- TODO(you): replace each picsum seed with your real project image (keep width/height ratio) -->
+      <article class="project reveal">
+        <div class="project-media"><div class="project-tilt">
+          <a href="#contact" data-project-link aria-label="Argan Noir — demandez le cas complet par email">
+            <figure>
+              <img src="https://picsum.photos/seed/argan-noir/1400/1050" width="1400" height="1050"
+                   alt="Campagne CGI pour un parfum — flacon et éclats minéraux sur fond sombre" fetchpriority="high" decoding="async"
+                   data-i18n-alt="work.p1.alt">
+            </figure>
+          </a>
+        </div></div>
+        <div class="project-info">
+          <p class="project-no">(01)</p>
+          <h3 class="project-title"><span>Argan Noir</span><span class="arrow" aria-hidden="true">→</span></h3>
+          <p class="project-desc" data-i18n="work.p1.desc">Soixante secondes d'images générées en 3D pour un lancement qui devait sentir le désert. Pas le labo.</p>
+          <p class="project-meta"><span data-i18n="work.p1.role">CGI · Direction</span><span>2026</span><span data-i18n="work.p1.type">Lancement parfum</span></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media"><div class="project-tilt">
+          <a href="#contact" data-project-link aria-label="Riad Zellige — demandez le cas complet par email">
+            <figure>
+              <img src="https://picsum.photos/seed/riad-zellige/1600/1000" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Site immersif pour un riad — géométries et lumière du patio"
+                   data-i18n-alt="work.p2.alt">
+            </figure>
+          </a>
+        </div></div>
+        <div class="project-info">
+          <p class="project-no">(02)</p>
+          <h3 class="project-title"><span>Riad Zellige</span><span class="arrow" aria-hidden="true">→</span></h3>
+          <p class="project-desc" data-i18n="work.p2.desc">Un site qu'on traverse comme un lieu, pas qu'on scroll comme une brochure. Réservations en hausse de 40 % la saison suivante.</p>
+          <p class="project-meta"><span data-i18n="work.p2.role">WebGL · Développement</span><span>2025</span><span data-i18n="work.p2.type">Site immersif</span></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media"><div class="project-tilt">
+          <a href="#contact" data-project-link aria-label="Maison Atlas — demandez le cas complet par email">
+            <figure>
+              <img src="https://picsum.photos/seed/maison-atlas/1400/1050" width="1400" height="1050" loading="lazy" decoding="async"
+                   alt="Identité motion — formes textiles animées en boucle"
+                   data-i18n-alt="work.p3.alt">
+            </figure>
+          </a>
+        </div></div>
+        <div class="project-info">
+          <p class="project-no">(03)</p>
+          <h3 class="project-title"><span>Maison Atlas</span><span class="arrow" aria-hidden="true">→</span></h3>
+          <p class="project-desc" data-i18n="work.p3.desc">Un logo qui ne tient pas sur une carte, mais qui vit en mouvement. Sept boucles courtes, une seule règle : jamais décoratif.</p>
+          <p class="project-meta"><span data-i18n="work.p3.role">Motion · Identité</span><span>2025</span><span data-i18n="work.p3.type">Textile</span></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media"><div class="project-tilt">
+          <a href="#contact" data-project-link aria-label="Kinetic — demandez le cas complet par email">
+            <figure>
+              <img src="https://picsum.photos/seed/kinetic-live/1600/1100" width="1600" height="1100" loading="lazy" decoding="async"
+                   alt="Défilé digital en temps réel — silhouettes et tissus simulés"
+                   data-i18n-alt="work.p4.alt">
+            </figure>
+          </a>
+        </div></div>
+        <div class="project-info">
+          <p class="project-no">(04)</p>
+          <h3 class="project-title"><span>Kinetic</span><span class="arrow" aria-hidden="true">→</span></h3>
+          <p class="project-desc" data-i18n="work.p4.desc">Un défilé qui n'a jamais eu lieu, vu par 2,1 millions de personnes. Tissus simulés, caméra libre, navigateur comme salle.</p>
+          <p class="project-meta"><span data-i18n="work.p4.role">Temps réel · 3D</span><span>2024</span><span data-i18n="work.p4.type">Mode digitale</span></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media"><div class="project-tilt">
+          <a href="#contact" data-project-link aria-label="Sahara Solar — demandez le cas complet par email">
+            <figure>
+              <img src="https://picsum.photos/seed/sahara-solar/1400/1050" width="1400" height="1050" loading="lazy" decoding="async"
+                   alt="Film produit CGI — panneau solaire dans un paysage désertique"
+                   data-i18n-alt="work.p5.alt">
+            </figure>
+          </a>
+        </div></div>
+        <div class="project-info">
+          <p class="project-no">(05)</p>
+          <h3 class="project-title"><span>Sahara Solar</span><span class="arrow" aria-hidden="true">→</span></h3>
+          <p class="project-desc" data-i18n="work.p5.desc">Expliquer un panneau solaire sans une seule échelle, un seul graphique. Juste la lumière, le sable, et le silence.</p>
+          <p class="project-meta"><span data-i18n="work.p5.role">CGI produit · Film</span><span>2024</span><span data-i18n="work.p5.type">Énergie</span></p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services" aria-labelledby="servicesTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="index">(02)</span>
+      <h2 id="servicesTitle" data-i18n="services.title">Services</h2>
+      <p class="side-note" data-i18n="services.note">Quatre choses. Bien faites, sans les vendre en pack.</p>
+    </div>
+    <ol class="svc-list">
+      <li class="svc reveal">
+        <span class="svc-no">01</span>
+        <h3 data-i18n="services.s1.title">CGI &amp; image de synthèse</h3>
+        <p data-i18n="services.s1.desc">Produits et scènes rendus en 3D, du croquis au rendu final. Pour lancer avant de fabriquer, ou montrer sans studio.</p>
+        <span class="svc-tags" data-i18n-html="services.s1.tags">Rendu produit<br>Lookdev · Scènes</span>
+      </li>
+      <li class="svc reveal" style="--d:.06s">
+        <span class="svc-no">02</span>
+        <h3 data-i18n="services.s2.title">Motion &amp; film</h3>
+        <p data-i18n="services.s2.desc">Des films courts, de 30 à 90 secondes. Lancement, réseaux, ou écran géant — le format change, l'exigence non.</p>
+        <span class="svc-tags" data-i18n-html="services.s2.tags">Film de lancement<br>Social · Boucles</span>
+      </li>
+      <li class="svc reveal" style="--d:.12s">
+        <span class="svc-no">03</span>
+        <h3 data-i18n="services.s3.title">WebGL &amp; sites immersifs</h3>
+        <p data-i18n="services.s3.desc">De la 3D qui tourne dans un navigateur, sans temps de chargement honteux. Je dessine, je modélise, je code.</p>
+        <span class="svc-tags" data-i18n-html="services.s3.tags">Three.js<br>Temps réel · Mobile</span>
+      </li>
+      <li class="svc reveal" style="--d:.18s">
+        <span class="svc-no">04</span>
+        <h3 data-i18n="services.s4.title">Direction créative</h3>
+        <p data-i18n="services.s4.desc">Concept, moodfilms et direction pour petites équipes. Je tranche tôt, pour ne pas débattre tard.</p>
+        <span class="svc-tags" data-i18n-html="services.s4.tags">Concept · DA<br>Moodfilm</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="index">(03)</span>
+      <h2 id="aboutTitle" data-i18n="about.title">À propos</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <!-- TODO(you): replace with your real portrait -->
+        <figure>
+          <img src="https://picsum.photos/seed/portrait-ye/900/1125" width="900" height="1125" loading="lazy" decoding="async"
+               alt="Portrait de Yassine El Amrani, en noir et blanc"
+               data-i18n-alt="about.portrait.alt">
+        </figure>
+        <figcaption class="mono" data-i18n="about.portrait.caption">Casablanca — là où la lumière fait le travail</figcaption>
+      </div>
+      <div class="about-text reveal" style="--d:.1s">
+        <p class="about-lead" data-i18n-html="about.lead">Je ne fais pas de 3D décorative. Chaque image a un travail : vendre, expliquer, ou <em>rester en tête</em>.</p>
+        <p class="about-body" data-i18n="about.body">Huit ans entre studios, agences et projets en solo m'ont appris une chose : la technique ne se voit que quand elle s'oublie. Je livre des images finies, des scènes qui tournent vite, et des réponses courtes. Si une image ne sert ni à vendre ni à expliquer, je la supprime — et je recommence.</p>
+        <dl class="about-lists">
+          <div class="about-row">
+            <dt data-i18n="about.tools.label">Outils</dt>
+            <dd>Cinema 4D<i>·</i>Houdini<i>·</i>Blender<i>·</i>TouchDesigner<i>·</i>Three.js<i>·</i>After Effects</dd>
+          </div>
+          <div class="about-row">
+            <dt data-i18n="about.clients.label">Clients</dt>
+            <dd><span data-i18n="about.clients.value">Argan Noir · Maison Atlas · Kinetic Paris · Sahara Solar · Riad Zellige</span></dd>
+          </div>
+          <div class="about-row">
+            <dt data-i18n="about.based.label">Basé à</dt>
+            <dd><span data-i18n="about.based.value">Casablanca (GMT+1) — remote partout, fuseau horaire honnête.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<footer id="contact" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <h2 id="contactTitle" class="sr-only" data-i18n="footer.title">Contact</h2>
+    <a class="footer-big js-email-link" href="mailto:bonjour@yassine-elamrani.studio" aria-label="Écrire à Yassine El Amrani par email">
+      <span class="fb-line"><span data-i18n="footer.big1">Travaillons</span></span>
+      <span class="fb-line"><span data-i18n="footer.big2">ensemble</span><span class="fb-arrow" aria-hidden="true">↗</span></span>
+    </a>
+    <div class="footer-mail-line">
+      <!-- TODO(you): real email — also update CONFIG.email in the script below (single source for hrefs) -->
+      <a class="footer-mail js-email" href="mailto:bonjour@yassine-elamrani.studio">bonjour@yassine-elamrani.studio</a>
+      <span class="footer-avail mono"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="footer.availability">Disponible dès janvier 2027 — deux créneaux</span></span>
+    </div>
+
+    <!-- TODO(you): real social URLs -->
+    <ul class="socials">
+      <li><a href="https://instagram.com/yassineelamrani" target="_blank" rel="noopener">Instagram<sup aria-hidden="true">↗</sup></a></li>
+      <li><a href="https://vimeo.com/yassineelamrani" target="_blank" rel="noopener">Vimeo<sup aria-hidden="true">↗</sup></a></li>
+      <li><a href="https://behance.net/yassineelamrani" target="_blank" rel="noopener">Behance<sup aria-hidden="true">↗</sup></a></li>
+      <li><a href="https://github.com/elhamassiferdaous" target="_blank" rel="noopener">GitHub<sup aria-hidden="true">↗</sup></a></li>
+    </ul>
+
+    <div class="footer-bar mono">
+      <span>© <span class="js-year">2026</span> Yassine El Amrani</span>
+      <span><span data-i18n="footer.local">Casablanca</span> — <span class="js-clock">--:--:--</span></span>
+      <a class="to-top" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   CONFIG — swap points
+   ===================================================================== */
+// TODO(you): your real email (updates every mailto link + footer text)
+const CONFIG = {
+  email: "bonjour@yassine-elamrani.studio",
+  langKey: "ye-portfolio-lang"
+};
+
+/* =====================================================================
+   I18N — typed dictionary. Every visible string lives here.
+   ===================================================================== */
+/**
+ * @typedef {Object} Dict
+ * @property {string} title
+ * @property {string} metaDescription
+ * @property {string} navWork .. all copy keys are flat strings
+ */
+/** @type {{fr: Record<string,string>, en: Record<string,string>}} */
+const I18N = {
+  fr: {
+    "title": "Yassine El Amrani — Artiste 3D & développeur créatif",
+    "metaDescription": "CGI, motion et WebGL à Casablanca. Des images qui restent en tête, pour des marques qui préfèrent être remarquées que likées.",
+    "a11y.skip": "Aller aux projets",
+    "nav.work": "Travaux", "nav.services": "Services", "nav.about": "À propos", "nav.contact": "Contact",
+    "nav.toggleLabel": "Switch language to English",
+    "hero.eyebrow": "Artiste 3D & développeur créatif — Casablanca (GMT+1)",
+    "hero.l1": "Je fais", "hero.l2": "des images", "hero.l3": "qui restent",
+    "hero.sub": "CGI, motion et WebGL pour des marques qui préfèrent être <strong>remarquées</strong> que likées.",
+    "hero.cta": "Voir les projets",
+    "hero.availability": "Disponible dès janvier 2027",
+    "hero.local": "Heure locale", "hero.scroll": "Faire défiler",
+    "work.title": "Travaux sélectionnés",
+    "work.note": "Cinq projets, trois ans, zéro image de stock.",
+    "work.p1.alt": "Campagne CGI pour un parfum — flacon et éclats minéraux sur fond sombre",
+    "work.p1.desc": "Soixante secondes d'images générées en 3D pour un lancement qui devait sentir le désert. Pas le labo.",
+    "work.p1.role": "CGI · Direction", "work.p1.type": "Lancement parfum",
+    "work.p2.alt": "Site immersif pour un riad — géométries et lumière du patio",
+    "work.p2.desc": "Un site qu'on traverse comme un lieu, pas qu'on scroll comme une brochure. Réservations en hausse de 40 % la saison suivante.",
+    "work.p2.role": "WebGL · Développement", "work.p2.type": "Site immersif",
+    "work.p3.alt": "Identité motion — formes textiles animées en boucle",
+    "work.p3.desc": "Un logo qui ne tient pas sur une carte, mais qui vit en mouvement. Sept boucles courtes, une seule règle : jamais décoratif.",
+    "work.p3.role": "Motion · Identité", "work.p3.type": "Textile",
+    "work.p4.alt": "Défilé digital en temps réel — silhouettes et tissus simulés",
+    "work.p4.desc": "Un défilé qui n'a jamais eu lieu, vu par 2,1 millions de personnes. Tissus simulés, caméra libre, navigateur comme salle.",
+    "work.p4.role": "Temps réel · 3D", "work.p4.type": "Mode digitale",
+    "work.p5.alt": "Film produit CGI — panneau solaire dans un paysage désertique",
+    "work.p5.desc": "Expliquer un panneau solaire sans une seule échelle, un seul graphique. Juste la lumière, le sable, et le silence.",
+    "work.p5.role": "CGI produit · Film", "work.p5.type": "Énergie",
+    "services.title": "Services",
+    "services.note": "Quatre choses. Bien faites, sans les vendre en pack.",
+    "services.s1.title": "CGI & image de synthèse",
+    "services.s1.desc": "Produits et scènes rendus en 3D, du croquis au rendu final. Pour lancer avant de fabriquer, ou montrer sans studio.",
+    "services.s1.tags": "Rendu produit<br>Lookdev · Scènes",
+    "services.s2.title": "Motion & film",
+    "services.s2.desc": "Des films courts, de 30 à 90 secondes. Lancement, réseaux, ou écran géant — le format change, l'exigence non.",
+    "services.s2.tags": "Film de lancement<br>Social · Boucles",
+    "services.s3.title": "WebGL & sites immersifs",
+    "services.s3.desc": "De la 3D qui tourne dans un navigateur, sans temps de chargement honteux. Je dessine, je modélise, je code.",
+    "services.s3.tags": "Three.js<br>Temps réel · Mobile",
+    "services.s4.title": "Direction créative",
+    "services.s4.desc": "Concept, moodfilms et direction pour petites équipes. Je tranche tôt, pour ne pas débattre tard.",
+    "services.s4.tags": "Concept · DA<br>Moodfilm",
+    "about.title": "À propos",
+    "about.portrait.alt": "Portrait de Yassine El Amrani, en noir et blanc",
+    "about.portrait.caption": "Casablanca — là où la lumière fait le travail",
+    "about.lead": "Je ne fais pas de 3D décorative. Chaque image a un travail : vendre, expliquer, ou <em>rester en tête</em>.",
+    "about.body": "Huit ans entre studios, agences et projets en solo m'ont appris une chose : la technique ne se voit que quand elle s'oublie. Je livre des images finies, des scènes qui tournent vite, et des réponses courtes. Si une image ne sert ni à vendre ni à expliquer, je la supprime — et je recommence.",
+    "about.tools.label": "Outils",
+    "about.clients.label": "Clients",
+    "about.clients.value": "Argan Noir · Maison Atlas · Kinetic Paris · Sahara Solar · Riad Zellige",
+    "about.based.label": "Basé à",
+    "about.based.value": "Casablanca (GMT+1) — remote partout, fuseau horaire honnête.",
+    "footer.title": "Contact",
+    "footer.big1": "Travaillons", "footer.big2": "ensemble",
+    "footer.availability": "Disponible dès janvier 2027 — deux créneaux",
+    "footer.local": "Casablanca", "footer.top": "Retour en haut",
+    "footer.mailAria": "Écrire à Yassine El Amrani par email"
+  },
+  en: {
+    "title": "Yassine El Amrani — 3D artist & creative developer",
+    "metaDescription": "CGI, motion and WebGL from Casablanca. Images that stick, for brands that would rather be noticed than liked.",
+    "a11y.skip": "Skip to projects",
+    "nav.work": "Work", "nav.services": "Services", "nav.about": "About", "nav.contact": "Contact",
+    "nav.toggleLabel": "Basculer la langue en français",
+    "hero.eyebrow": "3D artist & creative developer — Casablanca (GMT+1)",
+    "hero.l1": "I make", "hero.l2": "images that", "hero.l3": "stick around",
+    "hero.sub": "CGI, motion and WebGL for brands that would rather be <strong>noticed</strong> than liked.",
+    "hero.cta": "See the work",
+    "hero.availability": "Available from January 2027",
+    "hero.local": "Local time", "hero.scroll": "Scroll",
+    "work.title": "Selected work",
+    "work.note": "Five projects, three years, zero stock imagery.",
+    "work.p1.alt": "CGI campaign for a perfume — bottle and mineral shards on a dark background",
+    "work.p1.desc": "Sixty seconds of generated 3D for a launch that had to smell like the desert. Not the laboratory.",
+    "work.p1.role": "CGI · Direction", "work.p1.type": "Fragrance launch",
+    "work.p2.alt": "Immersive website for a riad — geometry and patio light",
+    "work.p2.desc": "A website you walk through like a place, not scroll like a brochure. Bookings up 40% the following season.",
+    "work.p2.role": "WebGL · Development", "work.p2.type": "Immersive site",
+    "work.p3.alt": "Motion identity — animated textile forms in a loop",
+    "work.p3.desc": "A logo that does not sit on a business card but lives in movement. Seven short loops, one rule: never decorative.",
+    "work.p3.role": "Motion · Identity", "work.p3.type": "Textiles",
+    "work.p4.alt": "Real-time digital runway show — silhouettes and simulated fabrics",
+    "work.p4.desc": "A runway show that never took place, watched by 2.1 million people. Simulated cloth, free camera, the browser as the venue.",
+    "work.p4.role": "Real-time · 3D", "work.p4.type": "Digital fashion",
+    "work.p5.alt": "CGI product film — solar panel in a desert landscape",
+    "work.p5.desc": "Explaining a solar panel without a single scale or chart. Just light, sand, and silence.",
+    "work.p5.role": "Product CGI · Film", "work.p5.type": "Energy",
+    "services.title": "Services",
+    "services.note": "Four things. Done properly, not sold as a bundle.",
+    "services.s1.title": "CGI & synthetic imagery",
+    "services.s1.desc": "Products and scenes rendered in 3D, from sketch to final frame. Launch before you manufacture, or show without a studio.",
+    "services.s1.tags": "Product rendering<br>Lookdev · Scenes",
+    "services.s2.title": "Motion & film",
+    "services.s2.desc": "Short films, 30 to 90 seconds. Launch, social, or a giant screen — the format changes, the standard does not.",
+    "services.s2.tags": "Launch film<br>Social · Loops",
+    "services.s3.title": "WebGL & immersive sites",
+    "services.s3.desc": "3D that runs in a browser without a shameful load time. I design it, model it, and code it.",
+    "services.s3.tags": "Three.js<br>Real-time · Mobile",
+    "services.s4.title": "Creative direction",
+    "services.s4.desc": "Concept, moodfilms and direction for small teams. I decide early so we do not argue late.",
+    "services.s4.tags": "Concept · Art direction<br>Moodfilm",
+    "about.title": "About",
+    "about.portrait.alt": "Portrait of Yassine El Amrani, in black and white",
+    "about.portrait.caption": "Casablanca — where the light does the work",
+    "about.lead": "I do not make decorative 3D. Every image has a job: sell, explain, or <em>stay in your head</em>.",
+    "about.body": "Eight years across studios, agencies and solo projects taught me one thing: technique is only visible when it disappears. I deliver finished images, scenes that load fast, and short answers. If an image neither sells nor explains, I delete it — and start over.",
+    "about.tools.label": "Tools",
+    "about.clients.label": "Clients",
+    "about.clients.value": "Argan Noir · Maison Atlas · Kinetic Paris · Sahara Solar · Riad Zellige",
+    "about.based.label": "Based in",
+    "about.based.value": "Casablanca (GMT+1) — remote everywhere, honest time zone.",
+    "footer.title": "Contact",
+    "footer.big1": "Let's work", "footer.big2": "together",
+    "footer.availability": "Available from January 2027 — two slots",
+    "footer.local": "Casablanca", "footer.top": "Back to top",
+    "footer.mailAria": "Email Yassine El Amrani"
+  }
+};
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/** Apply a language to the whole document. */
+function applyLang(lang){
+  const dict = I18N[lang] || I18N.fr;
+  document.documentElement.lang = lang;
+  document.title = dict["title"];
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", dict["metaDescription"]);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute("content", dict["metaDescription"]);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute("content", dict["title"]);
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute("content", lang === "fr" ? "fr_FR" : "en_US");
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+  });
+
+  document.querySelectorAll(".lang-opt").forEach(el => {
+    const active = el.getAttribute("data-lang-opt") === lang;
+    el.classList.toggle("active", active);
+    el.setAttribute("aria-hidden", active ? "false" : "true");
+  });
+  const toggle = document.getElementById("langToggle");
+  if (toggle) toggle.setAttribute("aria-label", dict["nav.toggleLabel"]);
+  const mailBig = document.querySelector(".footer-big");
+  if (mailBig) mailBig.setAttribute("aria-label", dict["footer.mailAria"]);
+
+  try { localStorage.setItem(CONFIG.langKey, lang); } catch (e) { /* private mode — fine */ }
+}
+
+function currentLang(){
+  try {
+    const saved = localStorage.getItem(CONFIG.langKey);
+    if (saved === "fr" || saved === "en") return saved;
+  } catch (e) { /* ignore */ }
+  return "fr"; // French is the default (per spec) unless a saved choice exists
+}
+
+let lang = currentLang();
+applyLang(lang);
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  lang = lang === "fr" ? "en" : "fr";
+  applyLang(lang);
+});
+
+/* Email single-source wiring (CONFIG.email) */
+document.querySelectorAll(".js-email, .js-email-link").forEach(a => {
+  a.setAttribute("href", "mailto:" + CONFIG.email);
+});
+document.querySelectorAll(".js-email").forEach(el => { el.textContent = CONFIG.email; });
+
+/* ============ NAV STATE ============ */
+const nav = document.getElementById("siteNav");
+const onScrollNav = () => nav.classList.toggle("scrolled", window.scrollY > 12);
+window.addEventListener("scroll", onScrollNav, { passive: true });
+onScrollNav();
+
+/* ============ SCROLL REVEALS ============ */
+const revealEls = document.querySelectorAll(".reveal:not(.in)");
+if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+  revealEls.forEach(el => el.classList.add("in"));
+} else {
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  revealEls.forEach(el => revealIO.observe(el));
+}
+
+/* ============ PROJECT TILT (3D CSS, 2–6deg, disabled for reduced motion / touch) ============ */
+if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".project").forEach(card => {
+    const stage = card.querySelector(".project-media");
+    const tiltEl = card.querySelector(".project-tilt");
+    if (!stage || !tiltEl) return;
+    const MAX = 4; // degrees — subtle by design
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tiltEl.style.transform = `rotateY(${(px * MAX * 2).toFixed(2)}deg) rotateX(${(-py * MAX * 2).toFixed(2)}deg)`;
+    });
+    stage.addEventListener("pointerleave", () => { tiltEl.style.transform = "rotateY(0deg) rotateX(0deg)"; });
+  });
+}
+
+/* ============ CLOCK (Africa/Casablanca) + YEAR ============ */
+const clockFmt = new Intl.DateTimeFormat("fr-FR", {
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Africa/Casablanca"
+});
+function tickClock(){
+  const now = clockFmt.format(new Date());
+  document.querySelectorAll(".js-clock").forEach(el => { el.textContent = now; });
+}
+tickClock();
+setInterval(tickClock, 1000);
+document.querySelectorAll(".js-year").forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* ============ MARQUEE: duplicate track for a seamless loop ============ */
+const track = document.getElementById("marqueeTrack");
+if (track) track.appendChild(track.children[0].cloneNode(true));
+
+/* =====================================================================
+   THREE.JS HERO — chrome torus knot, warm rim light, drag + scroll.
+   Pauses off-screen. Static single frame on weak GPUs / reduced motion.
+   ===================================================================== */
+(function initHeroGL(){
+  const wrap = document.getElementById("webglWrap");
+  const fallback = document.getElementById("webglFallback");
+  if (!wrap || typeof THREE === "undefined") { if (fallback) fallback.style.display = "none"; return; }
+  if (!window.WebGLRenderingContext) { if (fallback) fallback.style.display = "none"; return; }
+
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const weakGPU = coarse && ((navigator.hardwareConcurrency || 8) <= 4);
+  const staticMode = reducedMotion.matches || weakGPU;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (e) { if (fallback) fallback.style.display = "none"; return; }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, weakGPU ? 1.5 : 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  wrap.appendChild(renderer.domElement);
+  if (fallback) fallback.style.display = "none";
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 6.2);
+
+  /* Environment: a tiny painted equirect canvas — bright strips on black —
+     gives the chrome something to reflect. No external HDR needed. */
+  (function buildEnv(){
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = "#050505"; g.fillRect(0, 0, 1024, 512);
+    function strip(x, w, color, blur){
+      const grad = g.createLinearGradient(x, 0, x + w, 0);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(0.5, color);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad;
+      g.save(); g.shadowColor = color; g.shadowBlur = blur;
+      g.fillRect(x, 0, w, 512); g.restore();
+    }
+    strip(120, 90, "#fff4e0", 60);    // warm key strip
+    strip(560, 46, "#ffffff", 40);    // hard white strip
+    strip(830, 130, "#ff5a26", 70);   // the accent, only as a reflection
+    strip(350, 26, "#cfd8ff", 30);    // faint cool fill (reflection only, never a UI gradient)
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    scene.environment = tex;
+  })();
+
+  const SEG = weakGPU ? 140 : 260;
+  const geo = new THREE.TorusKnotGeometry(1.05, 0.34, SEG, weakGPU ? 24 : 40);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xf2ede4, metalness: 1.0, roughness: 0.14, envMapIntensity: 1.25
+  });
+  const knot = new THREE.Mesh(geo, mat);
+  knot.rotation.set(0.55, 0.8, 0);
+  scene.add(knot);
+
+  /* Lights: one warm rim (the signature), one dim key. */
+  const rim = new THREE.PointLight(0xff5a26, 60, 30);
+  rim.position.set(-3.4, 1.6, -2.2);
+  scene.add(rim);
+  const key = new THREE.PointLight(0xfff1dd, 22, 30);
+  key.position.set(3, 2.4, 3.5);
+  scene.add(key);
+  scene.add(new THREE.AmbientLight(0x22201c, 1));
+
+  /* Drag with inertia */
+  const target = { x: 0.55, y: 0.8 };
+  const current = { x: 0.55, y: 0.8 };
+  let dragging = false, lastX = 0, lastY = 0, velY = 0.0016;
+
+  wrap.addEventListener("pointerdown", e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    target.y += dx * 0.008;
+    target.x = Math.max(-1.4, Math.min(1.9, target.x + dy * 0.006));
+    velY = dx * 0.00012;
+    if (staticMode) renderOnce();
+  });
+  function endDrag(){ dragging = false; }
+  wrap.addEventListener("pointerup", endDrag);
+  wrap.addEventListener("pointercancel", endDrag);
+
+  function resize(){
+    const w = wrap.clientWidth || 1, h = wrap.clientHeight || 1;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (staticMode) renderOnce();
+  }
+
+  function renderOnce(){
+    knot.rotation.x = current.x; knot.rotation.y = current.y;
+    renderer.render(scene, camera);
+  }
+
+  let rafId = null, heroVisible = true;
+  function tick(){
+    if (!heroVisible || document.hidden) { rafId = null; return; }
+    if (!dragging) { target.y += velY; velY += (0.0016 - velY) * 0.02; }
+    /* Scroll turns the object a little as the hero leaves */
+    const scrollTurn = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1) * Math.PI * 0.75;
+    current.x += (target.x - current.x) * 0.06;
+    current.y += ((target.y + scrollTurn) - current.y) * 0.06;
+    renderOnce();
+    rafId = requestAnimationFrame(tick);
+  }
+  function startLoop(){
+    if (staticMode || rafId !== null || !heroVisible || document.hidden) return;
+    rafId = requestAnimationFrame(tick);
+  }
+  function stopLoop(){
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  /* Pause when hero is off-screen */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) startLoop(); else stopLoop();
+    }, { threshold: 0.02 }).observe(document.getElementById("hero"));
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop(); else startLoop();
+  });
+
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(wrap);
+  window.addEventListener("resize", resize);
+  resize();
+  if (staticMode) { renderOnce(); } else { heroVisible = true; startLoop(); }
+})();
+</script>
+</body>
+</html>
