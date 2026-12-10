@@ -40,6 +40,6 @@ Every swap point is marked `// TODO(you):` in the code (search for `TODO(you)`):
 
 ## Notes
 
-- Language toggle (FR/EN) persists in `localStorage` (`ye-portfolio-lang`) and translates all copy, `<html lang>`, title and meta description. Default: saved choice, else FR.
+- Language toggle (FR/EN) persists in `localStorage` (`elhamassiferdaous-portfolio-lang`) and translates all copy, `<html lang>`, title and meta description. Default: saved choice, else FR.
 - The Three.js chrome knot pauses off-screen, renders a single static frame on weak mobile GPUs / `prefers-reduced-motion`, and degrades to a plain dark background if WebGL is unavailable.
 - Project cards tilt at most 4° on hover (fine pointers only); all motion is disabled under `prefers-reduced-motion`.
