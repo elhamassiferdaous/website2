@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Kinetic — key art">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#0d0d0b"/>
+  <!-- spotlight -->
+  <polygon points="600,0 330,720 870,720" fill="#ece7dd" opacity=".07"/>
+  <polygon points="600,0 430,720 770,720" fill="#ff5a26" opacity=".06"/>
+  <line x1="600" y1="0" x2="600" y2="120" stroke="#ece7dd" stroke-opacity=".5"/>
+  <!-- runway -->
+  <polygon points="330,720 870,720 1040,900 160,900" fill="#141210" stroke="#ece7dd" stroke-opacity=".35"/>
+  <line x1="470" y1="720" x2="380" y2="900" stroke="#ece7dd" stroke-opacity=".18"/>
+  <line x1="730" y1="720" x2="820" y2="900" stroke="#ece7dd" stroke-opacity=".18"/>
+  <line x1="600" y1="720" x2="600" y2="900" stroke="#ff5a26" stroke-opacity=".35"/>
+  <!-- figure: head + flowing fabric body -->
+  <circle cx="600" cy="286" r="27" fill="#ece7dd"/>
+  <path d="M600 312 C565 380 545 470 550 560 C500 640 470 690 430 725 C520 710 580 720 620 700 C610 640 625 560 650 500 C675 560 690 640 680 700 C720 720 780 710 870 725 C830 690 800 640 750 560 C755 470 735 380 600 312 Z" fill="#0a0a09" stroke="#ece7dd" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M585 330 C555 420 545 520 560 610" fill="none" stroke="#ff5a26" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M618 330 C645 420 655 520 640 610" fill="none" stroke="#ece7dd" stroke-opacity=".4" stroke-width="1.5"/>
+  <!-- dust particles in the beam -->
+  <g fill="#ece7dd">
+    <circle cx="520" cy="200" r="3" opacity=".7"/><circle cx="660" cy="160" r="2.5" opacity=".6"/>
+    <circle cx="480" cy="340" r="2" opacity=".5"/><circle cx="720" cy="300" r="3" opacity=".65"/>
+    <circle cx="560" cy="430" r="2" opacity=".55"/><circle cx="645" cy="470" r="2.5" opacity=".5"/>
+    <circle cx="505" cy="520" r="3" opacity=".45"/><circle cx="695" cy="560" r="2" opacity=".5"/>
+    <circle cx="590" cy="250" r="2" opacity=".6"/><circle cx="640" cy="380" r="1.8" opacity=".5"/>
+  </g>
+  <!-- audience heads -->
+  <g fill="#000" opacity=".85">
+    <circle cx="120" cy="845" r="22"/><circle cx="210" cy="860" r="19"/><circle cx="300" cy="848" r="22"/>
+    <circle cx="900" cy="848" r="22"/><circle cx="990" cy="860" r="19"/><circle cx="1080" cy="845" r="22"/>
+  </g>
+  <rect width="1200" height="900" filter="url(#grain)"/>
+</svg>

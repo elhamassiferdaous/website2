@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
 <title>elhamassiferdaous — Artiste 3D &amp; développeur créatif</title>
-<meta name="description" content="CGI, motion et webGL à Casablanca. Des images qui restent en tête, pour des marques qui préfèrent être remarquées que likées.">
+<meta name="description" content="CGI, motion et WebGL à Casablanca. Des images qui restent en tête, pour des marques qui préfèrent être remarquées que likées.">
 <meta name="theme-color" content="#0d0d0b">
 
 <!-- TODO(you): swap canonical + OG URLs and og:image for your real domain / share image -->
@@ -12,19 +13,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="elhamassiferdaous">
 <meta property="og:title" content="elhamassiferdaous — Artiste 3D &amp; développeur créatif">
-<meta property="og:description" content="CGI, motion et webGL à Casablanca. Des images qui restent en tête.">
+<meta property="og:description" content="CGI, motion et WebGL à Casablanca. Des images qui restent en tête.">
 <meta property="og:url" content="https://elhamassiferdaous.studio/">
 <meta property="og:image" content="https://picsum.photos/seed/elhamassiferdaous-og/1200/630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23ece7dd' text-anchor='middle'%3EY%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='%23ff5a26'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23ece7dd' text-anchor='middle'%3Ee%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='%23ff5a26'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://picsum.photos">
-<!-- Display: Clash Display (Fontshare) · Text: Satoshi (Fontshare) · Labels: JetBrains Mono (Google) -->
+<!-- Display: Clash Display (Fontshare) · Text: Satoshi (Fontshare) · Data labels: JetBrains Mono (Google) -->
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
@@ -36,12 +37,14 @@
   --bg-3:#1a1a17;
   --ink:#ece7dd;
   --muted:#a39d91;
-  --faint:#6f6a60;
+  --faint:#8f897d;
   --line:rgba(236,231,221,.16);
   --line-2:rgba(236,231,221,.08);
   --accent:#ff5a26;          /* the one accent — used sparingly */
   --accent-soft:#ff7d4d;
-  --ease:cubic-bezier(.22,1,.36,1);   /* the one easing curve, reused everywhere */
+  --ease-out:cubic-bezier(.23,1,.32,1);        /* feedback: starts fast, settles (emil) */
+  --ease-expo:cubic-bezier(.16,1,.3,1);        /* entrances: confident arrival (impeccable) */
+  --ease-io:cubic-bezier(.77,0,.175,1);        /* on-screen movement */
   --nav-h:72px;
   --pad:clamp(1.25rem,5vw,4.5rem);
   --font-display:"Clash Display","Archivo","Space Grotesk",sans-serif;
@@ -52,65 +55,87 @@
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:var(--font-text);font-size:17px;line-height:1.55;
+  font-family:var(--font-text);font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 ::selection{background:var(--accent);color:#141310}
+input[type="range"]{caret-color:var(--accent)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2c2a25;border:2px solid var(--bg);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+html{scrollbar-color:#2c2a25 var(--bg)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .skip-link{
   position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#111;
   padding:.6rem 1rem;font-family:var(--font-mono);font-size:.8rem;
-  transition:transform .35s var(--ease);
+  transition:transform .35s var(--ease-out);
 }
 .skip-link:focus{transform:translateY(4.8rem)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .mono{
   font-family:var(--font-mono);font-size:.72rem;font-weight:500;
-  letter-spacing:.14em;text-transform:uppercase;
+  letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums;
 }
 .wrap{padding-inline:var(--pad);max-width:1920px;margin-inline:auto}
 
-/* ============ SCROLL REVEAL ============ */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.reveal.in{opacity:1;transform:none}
+/* Press feedback everywhere (emil / apple: respond on pointer-down) */
+.pressable{transition:transform 120ms var(--ease-out)}
+.pressable:active{transform:scale(.97)}
+
+/* ============ CURSOR RING (spring-lagged follower, fine pointers only) ============ */
+#cursorRing{
+  position:fixed;top:0;left:0;width:36px;height:36px;border-radius:50%;z-index:300;
+  border:1px solid rgba(236,231,221,.45);pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;will-change:transform;
+}
+#cursorRing .ring-label{
+  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#141310;opacity:0;transition:opacity 150ms ease-out;
+}
+#cursorRing.is-active{background:var(--accent);border-color:var(--accent)}
+#cursorRing.is-active .ring-label{opacity:1}
 
 /* ============ NAV ============ */
 .site-nav{
   position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;
   display:flex;align-items:center;gap:2.5rem;
   padding-inline:var(--pad);
-  background:rgba(13,13,11,.88);
+  background:rgba(13,13,11,.86);
   border-bottom:1px solid transparent;
-  transition:border-color .4s var(--ease),background .4s var(--ease);
+  transition:border-color .3s var(--ease-out),background .3s var(--ease-out);
 }
 .site-nav.scrolled{background:var(--bg);border-bottom-color:var(--line)}
 .logo{
   font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:.02em;
-  display:flex;align-items:baseline;gap:.35rem;margin-right:auto;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;margin-right:auto;white-space:nowrap;
 }
-.logo .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);flex:none;align-self:center}
+.logo .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);flex:none}
 .nav-links{display:flex;gap:2.2rem;list-style:none}
 .nav-links a{
-  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  padding:.4rem 0;position:relative;transition:color .3s var(--ease);
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  padding:.6rem 0;position:relative;transition:color 160ms var(--ease-out);
 }
 .nav-links a::after{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
-  background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);
+  content:"";position:absolute;left:0;bottom:.2rem;height:1px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-expo);
 }
 .nav-links a:hover{color:var(--ink)}
 .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
 .lang-toggle{
-  display:flex;align-items:center;gap:.55rem;background:none;border:1px solid var(--line);
-  color:var(--muted);cursor:pointer;padding:.5rem .85rem;border-radius:999px;
+  display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);
+  color:var(--muted);padding:.55rem .9rem;border-radius:999px;min-height:40px;
   font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
-  transition:border-color .3s var(--ease),color .3s var(--ease);
+  transition:border-color 160ms var(--ease-out),color 160ms var(--ease-out);
 }
 .lang-toggle:hover{border-color:var(--ink);color:var(--ink)}
-.lang-toggle .lang-opt{opacity:.45;transition:opacity .3s var(--ease),color .3s var(--ease)}
-.lang-toggle .lang-opt.active{opacity:1;color:var(--accent-soft)}
+.lang-toggle .lang-opt{color:var(--muted);transition:color 160ms var(--ease-out)}
+.lang-toggle .lang-opt.active{color:var(--accent-soft)}
 .lang-toggle .lang-sep{color:var(--faint)}
 
 /* ============ HERO ============ */
@@ -125,27 +150,34 @@ a{color:inherit;text-decoration:none}
 .hero-webgl:active{cursor:grabbing}
 .hero-webgl canvas{width:100%;height:100%;display:block}
 .hero-webgl-fallback{position:absolute;inset:0;background:var(--bg-2)}
+.hero-hint{
+  position:absolute;right:var(--pad);bottom:7.5rem;color:var(--faint);
+  display:flex;align-items:center;gap:.6rem;
+}
+.hero-hint::before{content:"";width:2rem;height:1px;background:var(--accent)}
 .hero-inner{position:relative;padding-bottom:2.2rem}
-.hero-eyebrow{display:flex;align-items:center;gap:1rem;color:var(--muted);margin-bottom:1.4rem}
-.hero-eyebrow::before{content:"";width:2.6rem;height:1px;background:var(--accent)}
 .hero h1{
   font-family:var(--font-display);font-weight:600;text-transform:uppercase;
-  font-size:clamp(3.4rem,11.5vw,11rem);line-height:.88;letter-spacing:-.015em;
+  font-size:clamp(3.4rem,11.5vw,11rem);line-height:.88;letter-spacing:-.025em;
+  font-optical-sizing:auto;
 }
-.hero h1 .line{display:block}
-.hero h1 .outline{
-  color:transparent;-webkit-text-stroke:1.5px var(--ink);
-}
+.h-mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.h-line{display:block;will-change:transform}
+.js .h-line{transform:translateY(112%);animation:lineUp 1s var(--ease-expo) forwards;animation-delay:var(--d,0s)}
+@keyframes lineUp{to{transform:translateY(0)}}
+.js .hero-fade{opacity:0;animation:fadeIn .8s var(--ease-out) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeIn{to{opacity:1}}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .hero h1 .accent-dot{color:var(--accent);-webkit-text-stroke:0}
 .hero-sub{
-  margin-top:2rem;max-width:26rem;font-size:1.13rem;line-height:1.5;color:var(--muted);
+  margin-top:2rem;max-width:26rem;font-size:1.13rem;line-height:1.55;color:var(--muted);
 }
 .hero-sub strong{color:var(--ink);font-weight:700}
 .hero-cta{
-  display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;
-  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;min-height:44px;
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
   border-bottom:1px solid var(--accent);padding-bottom:.45rem;
-  transition:color .3s var(--ease),gap .3s var(--ease);
+  transition:color 160ms var(--ease-out),gap 250ms var(--ease-out);
 }
 .hero-cta:hover{color:var(--accent-soft);gap:1.1rem}
 .hero-meta{
@@ -153,113 +185,224 @@ a{color:inherit;text-decoration:none}
   border-top:1px solid var(--line);padding:1.1rem 0 1.3rem;color:var(--muted);
 }
 .hero-meta .avail{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink)}
-.pulse-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);animation:pulse 2.4s var(--ease) infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.45}}
+.pulse-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);flex:none}
 .hero-meta .spacer{margin-left:auto}
 
-/* ============ MARQUEE ============ */
-.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg)}
-.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
-.marquee-track span{
-  font-family:var(--font-display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;
-  font-size:1.05rem;padding-right:3.2rem;color:var(--muted);white-space:nowrap;
+/* ============ CRAFT ROW (static, replaces the old marquee loop) ============ */
+.craft-row{
+  border-block:1px solid var(--line);padding:1.6rem 0;
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.01em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:baseline;
 }
-.marquee-track b{color:var(--accent);font-weight:500}
-@keyframes marquee{to{transform:translateX(-50%)}}
+.craft-row b{color:var(--accent);font-weight:500}
+.craft-row span{transition:color 200ms var(--ease-out)}
+.craft-row span:hover{color:var(--ink)}
 
 /* ============ SECTIONS COMMON ============ */
 section{padding-block:clamp(5rem,11vw,9.5rem)}
-.sec-head{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:clamp(2.6rem,6vw,5rem)}
-.sec-head .index{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;color:var(--accent-soft)}
+.sec-head{display:flex;align-items:flex-end;gap:1.6rem;margin-bottom:clamp(2.6rem,6vw,5rem)}
 .sec-head h2{
-  font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;
-  font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1;
+  font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1;text-wrap:balance;
 }
-.sec-head .side-note{margin-left:auto;color:var(--muted);max-width:15rem;text-align:right;font-size:.92rem;line-height:1.5}
-.rule{border:0;border-top:1px solid var(--line)}
+.sec-head .side-note{margin-left:auto;color:var(--muted);max-width:16rem;text-align:right;font-size:.95rem;line-height:1.55;padding-bottom:.5rem}
 
-/* ============ SELECTED WORK ============ */
-/* Deliberately broken grid: widths + offsets change per row, never a neat 2-col matrix. */
-.work-list{display:flex;flex-direction:column;gap:clamp(4rem,8vw,7.5rem)}
-.project{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:end}
-.project:nth-child(1) .project-media{grid-column:1/9}
-.project:nth-child(1) .project-info{grid-column:9/13}
-.project:nth-child(2) .project-media{grid-column:5/13}
-.project:nth-child(2) .project-info{grid-column:1/5;order:-1;padding-bottom:2rem}
-.project:nth-child(3) .project-media{grid-column:1/8}
-.project:nth-child(3) .project-info{grid-column:8/13}
-.project:nth-child(4) .project-media{grid-column:6/13}
-.project:nth-child(4) .project-info{grid-column:1/6;order:-1;padding-bottom:2rem}
-.project:nth-child(5) .project-media{grid-column:2/10}
-.project:nth-child(5) .project-info{grid-column:10/13}
-
-.project-media{perspective:1100px}          /* 3D CSS tilt stage */
-.project-tilt{transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
-.project-media a{display:block}
-.project-media figure{overflow:hidden;background:var(--bg-2);aspect-ratio:4/3}
-.project:nth-child(2) figure{aspect-ratio:16/10}
-.project:nth-child(4) figure{aspect-ratio:16/11}
-.project-media img{
+/* ============ SELECTED WORK — PINNED CHAPTERS (the dealt moment) ============ */
+.chapters{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.stage{
+  position:sticky;top:calc(var(--nav-h) + 24px);height:min(74vh,660px);
+  background:var(--bg-2);overflow:hidden;
+}
+.stage-img{
+  position:absolute;inset:0;opacity:0;clip-path:inset(100% 0 0 0);
+  transition:clip-path .65s var(--ease-expo),opacity .3s ease-out;
+}
+.stage-img.active{opacity:1;clip-path:inset(0 0 0 0)}
+.stage-img img{
   width:100%;height:100%;object-fit:cover;
-  filter:grayscale(1) contrast(1.05);
-  transform:scale(1.001);
-  transition:transform .8s var(--ease),filter .8s var(--ease);
+  filter:grayscale(1) contrast(1.06) blur(7px) brightness(.65);
+  transform:scale(1.07);
+  transition:filter 1.1s var(--ease-out),transform 1.1s var(--ease-out);
 }
-/* The one hover language, kept consistent on every card: image settles in colour + pushes in, arrow moves. */
-.project:hover .project-media img{transform:scale(1.06);filter:grayscale(.25) contrast(1.02)}
-.project-info{padding-top:1.2rem}
-.project-no{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent-soft)}
-.project-title{
-  font-family:var(--font-display);font-weight:600;font-size:clamp(1.7rem,2.6vw,2.4rem);
-  line-height:1.05;margin:.55rem 0 .7rem;display:flex;align-items:center;gap:.6rem;
+.stage-img.developed img{filter:grayscale(.12) contrast(1.02) blur(0) brightness(1);transform:scale(1.001)}
+.stage-meta{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+  padding:1.2rem 1.4rem;color:var(--ink);
+  background:rgba(13,13,11,.55);
 }
-.project-title .arrow{
-  color:var(--accent);font-size:.85em;transition:transform .45s var(--ease);flex:none;
+.stage-meta .stage-title{font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1.1}
+.stage-progress{flex:none;width:9rem;height:2px;background:rgba(236,231,221,.25);position:relative;overflow:hidden;margin-bottom:.5rem}
+.stage-progress-fill{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(.2);transition:transform .5s var(--ease-expo)}
+.chapter{
+  min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+  padding-block:3rem;
 }
-.project:hover .project-title .arrow{transform:translateX(8px)}
-.project-desc{color:var(--muted);font-size:1rem;max-width:24rem;line-height:1.55}
-.project-meta{
-  display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.1rem;padding-top:1rem;
+/* hierarchy by colour, not opacity: inactive stays readable (AA), active carries the ink */
+.chapter .chapter-title-link{color:var(--muted);transition:color .35s var(--ease-out)}
+.chapter.active .chapter-title-link{color:var(--ink)}
+.chapter-img{display:none}
+.chapter-meta-top{color:var(--faint);display:flex;gap:1.4rem;flex-wrap:wrap}
+.chapter h3{font-size:clamp(2rem,3.4vw,3rem);margin:.7rem 0 .9rem}
+.chapter-title-link{
+  font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.02;
+  display:inline-flex;align-items:center;gap:.7rem;
+}
+.chapter-title-link .arrow{color:var(--accent);font-size:.62em;transition:transform 300ms var(--ease-out);flex:none}
+.chapter-title-link:hover .arrow{transform:translateX(8px)}
+.chapter-desc{color:var(--muted);font-size:1.08rem;max-width:26rem;line-height:1.6}
+.chapter-tags{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.3rem;padding-top:1.1rem;
   border-top:1px solid var(--line-2);color:var(--faint);
-  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
 }
+.chapter-cta{
+  display:inline-flex;gap:.6rem;align-items:center;margin-top:1.6rem;min-height:44px;
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft);
+  border-bottom:1px solid var(--line);padding-bottom:.4rem;width:fit-content;
+  transition:border-color 200ms var(--ease-out),color 200ms var(--ease-out);
+}
+.chapter-cta:hover{border-color:var(--accent);color:var(--ink)}
 
-/* ============ SERVICES ============ */
+/* ============ SERVICES LAB (interactive demonstrations) ============ */
 .services{background:var(--bg-2);border-block:1px solid var(--line)}
-.svc-list{list-style:none;border-bottom:1px solid var(--line)}
-.svc{
-  display:grid;grid-template-columns:[no]3.5rem [title]1.2fr [desc]1fr [tags]auto;
-  gap:1.2rem 2rem;align-items:baseline;
-  padding:2.1rem .6rem;border-top:1px solid var(--line);
-  transition:background .4s var(--ease),padding-left .45s var(--ease);
+.lab{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.svc-tabs{display:flex;flex-direction:column}
+.svc-tab{
+  text-align:left;padding:1.5rem .8rem 1.5rem 1.4rem;min-height:56px;position:relative;
+  border-top:1px solid var(--line);display:block;width:100%;
+  transition:background 200ms var(--ease-out);
 }
-.svc:hover{background:var(--bg-3);padding-left:1.4rem}
-.svc-no{font-family:var(--font-mono);font-size:.8rem;color:var(--faint);transition:color .3s var(--ease)}
-.svc:hover .svc-no{color:var(--accent-soft)}
-.svc h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.08}
-.svc p{color:var(--muted);font-size:1rem;line-height:1.55;max-width:26rem}
-.svc-tags{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:right;line-height:2}
+.svc-tab:last-child{border-bottom:1px solid var(--line)}
+.svc-tab::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);
+  transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease-expo);
+}
+.svc-tab .tab-name{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.2vw,1.9rem);letter-spacing:-.015em;
+  display:block;color:var(--muted);transition:transform 300ms var(--ease-out),color 200ms var(--ease-out);
+}
+.svc-tab .tab-outcome{display:block;color:var(--faint);font-size:.95rem;margin-top:.35rem;transition:color 200ms var(--ease-out)}
+.svc-tab:hover .tab-name{transform:translateX(4px);color:var(--ink)}
+.svc-tab[aria-selected="true"]{background:var(--bg-3)}
+.svc-tab[aria-selected="true"]::before{transform:scaleY(1)}
+.svc-tab[aria-selected="true"] .tab-name{color:var(--ink);transform:translateX(6px)}
+.svc-tab[aria-selected="true"] .tab-outcome{color:var(--muted)}
+.lab-stage{
+  border:1px solid var(--line);background:var(--bg);padding:clamp(1.4rem,3vw,2.4rem);
+  min-height:460px;display:flex;flex-direction:column;
+}
+.lab-panel{display:none;flex-direction:column;flex:1}
+.lab-panel.active{display:flex}
+.lab-panel h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.02em;line-height:1.08}
+.lab-panel .panel-desc{color:var(--muted);margin-top:.8rem;max-width:32rem;line-height:1.6}
+.lab-demo{margin-top:auto;padding-top:2rem}
+.demo-hint{color:var(--faint);margin-top:1rem}
+.demo-controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.2rem}
+.btn-line{
+  border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;min-height:44px;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  transition:border-color 160ms var(--ease-out),color 160ms var(--ease-out),background 160ms var(--ease-out);
+}
+.btn-line:hover{border-color:var(--ink);color:var(--ink)}
+.btn-line[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#141310}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;height:2px;background:var(--line);border-radius:2px;
+  accent-color:var(--accent);cursor:pointer;min-height:24px;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);
+  border:2px solid var(--bg);cursor:grab;
+}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);cursor:grab}
+.range-wide{width:100%}
 
-/* ============ ABOUT ============ */
+/* Cube demo */
+.cube-scene{perspective:950px;height:230px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.cube-scene:active{cursor:grabbing}
+.cube{width:148px;height:148px;position:relative;transform-style:preserve-3d;will-change:transform}
+.cube .face{
+  position:absolute;inset:0;border:1px solid rgba(255,125,77,.55);
+  background-color:rgba(255,90,38,.06);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19'%3E%3Cpath d='M0 18.5H19M18.5 0V19' stroke='%23ece7dd' stroke-opacity='.14'/%3E%3C/svg%3E");
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.18em;color:var(--accent-soft);
+}
+.face.f1{transform:translateZ(74px)}
+.face.f2{transform:rotateY(180deg) translateZ(74px)}
+.face.f3{transform:rotateY(90deg) translateZ(74px)}
+.face.f4{transform:rotateY(-90deg) translateZ(74px)}
+.face.f5{transform:rotateX(90deg) translateZ(74px)}
+.face.f6{transform:rotateX(-90deg) translateZ(74px)}
+
+/* Motion scrub demo */
+.motion-stage{position:relative;height:190px;border:1px solid var(--line-2);background:var(--bg-2);overflow:hidden}
+.motion-trackline{position:absolute;left:8%;right:8%;top:62%;height:1px;background:var(--line)}
+.motion-bar{position:absolute;left:8%;top:58.5%;height:5px;width:84%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.motion-dot{position:absolute;left:8%;top:62%;width:15px;height:15px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.motion-word{
+  position:absolute;left:8%;top:14%;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.02em;color:var(--muted);
+}
+.motion-ghost{position:absolute;right:8%;top:16%;font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.1em}
+
+/* WebGL-canvas demo (2D points/wireframe sphere) */
+.gl-canvas-wrap{position:relative}
+#glCanvas{width:100%;height:250px;display:block;background:var(--bg-2);border:1px solid var(--line-2)}
+.fps-readout{position:absolute;top:.8rem;right:.9rem;color:var(--accent-soft)}
+
+/* Before / after demo */
+.ba-stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2);touch-action:none;cursor:ew-resize;user-select:none}
+.ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{filter:grayscale(1) contrast(.85) brightness(.72)}
+.ba-handle{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);left:50%;pointer-events:none}
+.ba-knob{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;background:var(--accent);color:#141310;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;
+}
+.ba-chip{
+  position:absolute;top:.9rem;padding:.35rem .7rem;background:rgba(13,13,11,.75);color:var(--ink);
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.ba-chip.left{left:.9rem}.ba-chip.right{right:.9rem}
+
+.services-cta{
+  margin-top:clamp(2.6rem,5vw,4rem);border-top:1px solid var(--line);padding-top:2rem;
+  display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center;justify-content:space-between;
+}
+.services-cta p{font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.8rem);letter-spacing:-.015em;max-width:34ch;line-height:1.3}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:.7rem;background:var(--accent);color:#141310;font-weight:700;
+  padding:.95rem 1.7rem;border-radius:999px;min-height:48px;font-size:.95rem;
+  transition:background 180ms var(--ease-out),transform 120ms var(--ease-out);
+}
+.btn-solid:hover{background:var(--accent-soft)}
+.btn-solid:active{transform:scale(.97)}
+
+/* ============ ABOUT (word-highlight statement) ============ */
 .about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:start}
 .about-portrait{grid-column:1/5;position:relative}
 .about-portrait figure{overflow:hidden;background:var(--bg-2);aspect-ratio:4/5}
 .about-portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
 .about-portrait figcaption{margin-top:.8rem;color:var(--faint)}
-.about-portrait::after{ /* offset frame — a second deliberate grid-break */
+.about-portrait::after{
   content:"";position:absolute;inset:0;transform:translate(14px,14px);
   border:1px solid var(--line);z-index:-1;height:calc(100% - 2rem);
 }
 .about-text{grid-column:6/13}
 .about-lead{
   font-family:var(--font-display);font-weight:500;font-size:clamp(1.6rem,3.1vw,2.6rem);
-  line-height:1.22;max-width:22ch;
+  line-height:1.34;max-width:26ch;text-wrap:balance;
 }
+.about-lead .w{opacity:.16;transition:opacity .3s ease-out}
+.about-lead .w.lit{opacity:1}
 .about-lead em{font-style:normal;color:var(--accent-soft)}
-.about-body{color:var(--muted);max-width:34rem;margin-top:1.8rem;font-size:1.05rem;line-height:1.65}
+.about-body{color:var(--muted);max-width:62ch;margin-top:1.8rem;font-size:1.05rem;line-height:1.65}
 .about-lists{margin-top:3rem;border-top:1px solid var(--line)}
 .about-row{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--line-2)}
-.about-row dt{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:.35rem}
+.about-row dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:.35rem}
 .about-row dd{color:var(--ink);font-size:1rem;line-height:1.7}
 .about-row dd span{color:var(--muted)}
 .about-row dd i{font-style:normal;color:var(--accent);margin:0 .4rem}
@@ -269,85 +412,108 @@ footer{border-top:1px solid var(--line);padding-top:clamp(4.5rem,9vw,8rem);overf
 .footer-big{display:block;width:fit-content;max-width:100%}
 .footer-big .fb-line{
   display:block;font-family:var(--font-display);font-weight:600;text-transform:uppercase;
-  font-size:clamp(3rem,10.5vw,10rem);line-height:.92;letter-spacing:-.015em;
-  transition:color .4s var(--ease);
+  font-size:clamp(3rem,10.5vw,10rem);line-height:.92;letter-spacing:-.025em;
+  transition:color 250ms var(--ease-out);
 }
 .footer-big:hover .fb-line{color:var(--accent)}
-.footer-big .fb-arrow{color:var(--accent);transition:transform .45s var(--ease);display:inline-block}
+.footer-big .fb-arrow{color:var(--accent);transition:transform .35s var(--ease-out);display:inline-block}
 .footer-big:hover .fb-arrow{transform:translate(10px,-10px)}
 .footer-mail-line{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center}
 .footer-mail{
-  font-family:var(--font-mono);font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.06em;
-  border-bottom:1px solid var(--accent);padding-bottom:.3rem;transition:color .3s var(--ease);
+  font-family:var(--font-mono);font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.04em;
+  border-bottom:1px solid var(--accent);padding-bottom:.3rem;min-height:44px;display:inline-flex;align-items:center;
+  transition:color 160ms var(--ease-out);
 }
 .footer-mail:hover{color:var(--accent-soft)}
 .footer-avail{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted)}
 .socials{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;list-style:none;margin-top:clamp(3rem,6vw,5rem)}
 .socials a{
   font-family:var(--font-mono);
-  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
-  display:inline-flex;gap:.45rem;align-items:baseline;transition:color .3s var(--ease);
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  display:inline-flex;gap:.45rem;align-items:baseline;min-height:44px;align-items:center;
+  transition:color 160ms var(--ease-out);
 }
-.socials a sup{color:var(--accent);font-size:.8em;transition:transform .35s var(--ease)}
+.socials a sup{color:var(--accent);font-size:.8em;transition:transform 250ms var(--ease-out)}
 .socials a:hover{color:var(--ink)}
 .socials a:hover sup{transform:translate(2px,-2px)}
 .footer-bar{
   display:flex;flex-wrap:wrap;gap:.8rem 2.5rem;align-items:center;
   border-top:1px solid var(--line);margin-top:3.5rem;padding:1.3rem 0 1.6rem;color:var(--faint);
 }
-.footer-bar .to-top{margin-left:auto;color:var(--muted);transition:color .3s var(--ease)}
+.footer-bar .to-top{margin-left:auto;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;transition:color 160ms var(--ease-out)}
 .footer-bar .to-top:hover{color:var(--accent-soft)}
 
 /* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .lab{grid-template-columns:1fr}
+  .svc-tabs{flex-direction:row;flex-wrap:wrap}
+  .svc-tab{flex:1 1 46%;border-bottom:1px solid var(--line)}
+}
 @media (max-width:900px){
   .hero-webgl{width:88vw;right:-30%;top:2%;opacity:.75}
+  .hero-hint{display:none}
   .sec-head{flex-wrap:wrap}
   .sec-head .side-note{margin-left:0;text-align:left}
-  .project{grid-template-columns:1fr;gap:.4rem}
-  .project .project-media,.project .project-info{grid-column:1/-1 !important;order:initial !important;padding-bottom:0}
-  .svc{grid-template-columns:2.6rem 1fr;grid-template-rows:auto auto}
-  .svc p{grid-column:2}
-  .svc-tags{grid-column:2;text-align:left}
+  .chapters{grid-template-columns:1fr}
+  .stage{display:none}
+  .chapter{opacity:1;min-height:0;padding-block:2.2rem}
+  .chapter-img{display:block;margin-bottom:1.4rem;overflow:hidden;background:var(--bg-2);aspect-ratio:16/10}
+  .chapter-img img{width:100%;height:100%;object-fit:cover}
   .about-portrait{grid-column:1/9}
   .about-text{grid-column:1/-1;margin-top:2.5rem}
   .about-row{grid-template-columns:1fr;gap:.3rem}
 }
 @media (max-width:640px){
-  /* Keep Contact reachable; the other anchors stay one scroll away on a one-pager */
   .nav-links li:not(:last-child){display:none}
+  .nav-links a{min-height:44px;display:inline-flex;align-items:center}
+  .lab-stage{min-height:0}
+  .svc-tab{flex:1 1 100%}
 }
 @media (max-width:520px){
   body{font-size:16px}
   .hero h1{font-size:clamp(2.9rem,15vw,4rem)}
   .hero-meta .spacer{margin-left:0}
-  .logo small{display:none}
+}
+
+/* Touch devices: no hover illusions (emil) */
+@media (hover:none){
+  .chapter-title-link:hover .arrow{transform:none}
+  .svc-tab:hover .tab-name{transform:none}
 }
 
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .reveal{opacity:1;transform:none}
-  .marquee{overflow-x:auto}
+  *,*::before,*::after{animation:none !important;transition:opacity 150ms ease-out !important}
+  .js .h-line{transform:none !important}
+  .js .hero-fade{opacity:1 !important}
+  .about-lead .w{opacity:1}
+  .chapter{opacity:1}
+  #cursorRing{display:none !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .site-nav{background:var(--bg)}
+  .stage-meta{background:rgba(13,13,11,.92)}
 }
 </style>
 </head>
 
 <body id="top">
 <a class="skip-link" href="#work" data-i18n="a11y.skip">Aller aux projets</a>
+<div id="cursorRing" aria-hidden="true"><span class="ring-label"></span></div>
 
 <!-- ================= NAV ================= -->
 <header>
   <nav class="site-nav" id="siteNav" aria-label="Navigation principale">
-    <!-- TODO(you): your name / monogram -->
-    <a class="logo" href="#top" aria-label="elhamassiferdaous — accueil">elhamassiferdaous<span class="dot" aria-hidden="true"></span></a>
+    <!-- TODO(you): your name / username -->
+    <a class="logo pressable" href="#top" aria-label="elhamassiferdaous — accueil">elhamassiferdaous<span class="dot" aria-hidden="true"></span></a>
     <ul class="nav-links">
       <li><a href="#work" data-i18n="nav.work">Travaux</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#about" data-i18n="nav.about">À propos</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language to English">
+    <button class="lang-toggle pressable" id="langToggle" type="button" aria-label="Switch language to English">
       <span class="lang-opt" data-lang-opt="fr">FR</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span>
     </button>
   </nav>
@@ -359,194 +525,224 @@ footer{border-top:1px solid var(--line);padding-top:clamp(4.5rem,9vw,8rem);overf
   <div class="hero-webgl" id="webglWrap" aria-hidden="true">
     <div class="hero-webgl-fallback" id="webglFallback"></div>
   </div>
+  <p class="hero-hint mono hero-fade" style="--d:.9s" aria-hidden="true"><span data-i18n="hero.hint">Glisser pour tourner</span></p>
   <div class="wrap hero-inner">
-    <p class="hero-eyebrow mono reveal in" data-i18n="hero.eyebrow">Artiste 3D &amp; développeur créatif — Casablanca (GMT+1)</p>
     <h1 id="heroTitle">
-      <span class="line" data-i18n="hero.l1">Je fais</span>
-      <span class="line" data-i18n="hero.l2">des images</span>
-      <span class="line outline"><span data-i18n="hero.l3">qui restent</span><span class="accent-dot">.</span></span>
+      <span class="h-mask" style="--d:.05s"><span class="h-line" data-i18n="hero.l1">Je fais</span></span>
+      <span class="h-mask" style="--d:.16s"><span class="h-line" data-i18n="hero.l2">des images</span></span>
+      <span class="h-mask" style="--d:.27s"><span class="h-line outline"><span data-i18n="hero.l3">qui restent</span><span class="accent-dot">.</span></span></span>
     </h1>
-    <p class="hero-sub" data-i18n-html="hero.sub">CGI, motion et WebGL pour des marques qui préfèrent être <strong>remarquées</strong> que likées.</p>
-    <a class="hero-cta" href="#work"><span data-i18n="hero.cta">Voir les projets</span><span aria-hidden="true">↓</span></a>
+    <p class="hero-sub hero-fade" style="--d:.5s" data-i18n-html="hero.sub">CGI, motion et WebGL pour des marques qui préfèrent être <strong>remarquées</strong> que likées.</p>
+    <a class="hero-cta hero-fade pressable" style="--d:.62s" href="#work"><span data-i18n="hero.cta">Voir les projets</span><span aria-hidden="true">↓</span></a>
   </div>
-  <div class="wrap">
+  <div class="wrap hero-fade" style="--d:.75s">
     <div class="hero-meta mono">
       <span class="avail"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.availability">Disponible dès janvier 2027</span></span>
+      <span data-i18n="hero.roleCity">Artiste 3D &amp; développeur créatif — Casablanca (GMT+1)</span>
       <span><span data-i18n="hero.local">Heure locale</span> — <span class="js-clock">--:--:--</span></span>
       <span class="spacer" data-i18n="hero.scroll">Faire défiler</span><span aria-hidden="true">↓</span>
     </div>
   </div>
 </section>
 
-<!-- ================= MARQUEE ================= -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>CGI <b>·</b> Motion <b>·</b> WebGL <b>·</b> Direction créative <b>·</b> Rendu temps réel <b>·</b> Identité visuelle <b>·</b></span>
-  </div>
+<!-- ================= CRAFT ROW ================= -->
+<div class="wrap">
+  <p class="craft-row" data-i18n-html="craft.line"><span>CGI</span><b>·</b><span>Motion</span><b>·</b><span>WebGL</span><b>·</b><span>Direction créative</span></p>
 </div>
 
-<!-- ================= SELECTED WORK ================= -->
+<!-- ================= SELECTED WORK — PINNED CHAPTERS ================= -->
 <section id="work" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">(01)</span>
+    <div class="sec-head">
       <h2 id="workTitle" data-i18n="work.title">Travaux sélectionnés</h2>
       <p class="side-note" data-i18n="work.note">Cinq projets, trois ans, zéro image de stock.</p>
     </div>
 
-    <div class="work-list">
-
-      <!-- TODO(you): replace each picsum seed with your real project image (keep width/height ratio) -->
-      <article class="project reveal">
-        <div class="project-media"><div class="project-tilt">
-          <a href="#contact" data-project-link aria-label="Argan Noir — demandez le cas complet par email">
-            <figure>
-              <img src="https://picsum.photos/seed/argan-noir/1400/1050" width="1400" height="1050"
-                   alt="Campagne CGI pour un parfum — flacon et éclats minéraux sur fond sombre" fetchpriority="high" decoding="async"
-                   data-i18n-alt="work.p1.alt">
-            </figure>
-          </a>
-        </div></div>
-        <div class="project-info">
-          <p class="project-no">(01)</p>
-          <h3 class="project-title"><span>Argan Noir</span><span class="arrow" aria-hidden="true">→</span></h3>
-          <p class="project-desc" data-i18n="work.p1.desc">Soixante secondes d'images générées en 3D pour un lancement qui devait sentir le désert. Pas le labo.</p>
-          <p class="project-meta"><span data-i18n="work.p1.role">CGI · Direction</span><span>2026</span><span data-i18n="work.p1.type">Lancement parfum</span></p>
+    <div class="chapters" id="chapters">
+      <div class="stage" id="stage" aria-hidden="true">
+        <!-- TODO(you): replace generated/stock images in assets/ with your real project visuals -->
+        <figure class="stage-img active" data-stage="0"><img src="assets/argan-noir.svg" alt="" fetchpriority="high" decoding="async"></figure>
+        <figure class="stage-img" data-stage="1"><img src="assets/riad-zellige.svg" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="stage-img" data-stage="2"><img src="assets/maison-atlas.svg" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="stage-img" data-stage="3"><img src="assets/kinetic.svg" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="stage-img" data-stage="4"><img src="assets/sahara-solar.svg" alt="" loading="lazy" decoding="async"></figure>
+        <div class="stage-meta">
+          <div>
+            <p class="mono" id="stageIndex" style="color:var(--accent-soft)">01 / 05</p>
+            <p class="stage-title" id="stageTitle">Argan Noir</p>
+          </div>
+          <div class="stage-progress" aria-hidden="true"><div class="stage-progress-fill" id="stageProgressFill"></div></div>
         </div>
-      </article>
+      </div>
 
-      <article class="project reveal">
-        <div class="project-media"><div class="project-tilt">
-          <a href="#contact" data-project-link aria-label="Riad Zellige — demandez le cas complet par email">
-            <figure>
-              <img src="https://picsum.photos/seed/riad-zellige/1600/1000" width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="Site immersif pour un riad — géométries et lumière du patio"
-                   data-i18n-alt="work.p2.alt">
-            </figure>
-          </a>
-        </div></div>
-        <div class="project-info">
-          <p class="project-no">(02)</p>
-          <h3 class="project-title"><span>Riad Zellige</span><span class="arrow" aria-hidden="true">→</span></h3>
-          <p class="project-desc" data-i18n="work.p2.desc">Un site qu'on traverse comme un lieu, pas qu'on scroll comme une brochure. Réservations en hausse de 40 % la saison suivante.</p>
-          <p class="project-meta"><span data-i18n="work.p2.role">WebGL · Développement</span><span>2025</span><span data-i18n="work.p2.type">Site immersif</span></p>
-        </div>
-      </article>
+      <div class="chapter-list">
+        <article class="chapter" data-index="0">
+          <figure class="chapter-img"><img src="assets/argan-noir.svg" alt="Campagne CGI pour un parfum — flacon et éclats minéraux sur fond sombre" data-i18n-alt="work.p1.alt" loading="lazy" decoding="async"></figure>
+          <p class="chapter-meta-top mono"><span data-i18n="work.p1.role">CGI · Direction</span><span>2026</span><span data-i18n="work.p1.type">Lancement parfum</span></p>
+          <h3><a class="chapter-title-link" href="#contact" data-cursor="cursor.view" aria-label="Argan Noir — demandez le cas complet par email"><span>Argan Noir</span><span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="chapter-desc" data-i18n="work.p1.desc">Soixante secondes d'images générées en 3D pour un lancement qui devait sentir le désert. Pas le labo.</p>
+          <a class="chapter-cta pressable" href="#contact"><span data-i18n="work.cta">Demander le cas complet</span><span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="project reveal">
-        <div class="project-media"><div class="project-tilt">
-          <a href="#contact" data-project-link aria-label="Maison Atlas — demandez le cas complet par email">
-            <figure>
-              <img src="https://picsum.photos/seed/maison-atlas/1400/1050" width="1400" height="1050" loading="lazy" decoding="async"
-                   alt="Identité motion — formes textiles animées en boucle"
-                   data-i18n-alt="work.p3.alt">
-            </figure>
-          </a>
-        </div></div>
-        <div class="project-info">
-          <p class="project-no">(03)</p>
-          <h3 class="project-title"><span>Maison Atlas</span><span class="arrow" aria-hidden="true">→</span></h3>
-          <p class="project-desc" data-i18n="work.p3.desc">Un logo qui ne tient pas sur une carte, mais qui vit en mouvement. Sept boucles courtes, une seule règle : jamais décoratif.</p>
-          <p class="project-meta"><span data-i18n="work.p3.role">Motion · Identité</span><span>2025</span><span data-i18n="work.p3.type">Textile</span></p>
-        </div>
-      </article>
+        <article class="chapter" data-index="1">
+          <figure class="chapter-img"><img src="assets/riad-zellige.svg" alt="Site immersif pour un riad — géométries et lumière du patio" data-i18n-alt="work.p2.alt" loading="lazy" decoding="async"></figure>
+          <p class="chapter-meta-top mono"><span data-i18n="work.p2.role">WebGL · Développement</span><span>2025</span><span data-i18n="work.p2.type">Site immersif</span></p>
+          <h3><a class="chapter-title-link" href="#contact" data-cursor="cursor.view" aria-label="Riad Zellige — demandez le cas complet par email"><span>Riad Zellige</span><span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="chapter-desc" data-i18n="work.p2.desc">Un site qu'on traverse comme un lieu, pas qu'on scroll comme une brochure. Réservations en hausse de 40 % la saison suivante.</p>
+          <a class="chapter-cta pressable" href="#contact"><span data-i18n="work.cta">Demander le cas complet</span><span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="project reveal">
-        <div class="project-media"><div class="project-tilt">
-          <a href="#contact" data-project-link aria-label="Kinetic — demandez le cas complet par email">
-            <figure>
-              <img src="https://picsum.photos/seed/kinetic-live/1600/1100" width="1600" height="1100" loading="lazy" decoding="async"
-                   alt="Défilé digital en temps réel — silhouettes et tissus simulés"
-                   data-i18n-alt="work.p4.alt">
-            </figure>
-          </a>
-        </div></div>
-        <div class="project-info">
-          <p class="project-no">(04)</p>
-          <h3 class="project-title"><span>Kinetic</span><span class="arrow" aria-hidden="true">→</span></h3>
-          <p class="project-desc" data-i18n="work.p4.desc">Un défilé qui n'a jamais eu lieu, vu par 2,1 millions de personnes. Tissus simulés, caméra libre, navigateur comme salle.</p>
-          <p class="project-meta"><span data-i18n="work.p4.role">Temps réel · 3D</span><span>2024</span><span data-i18n="work.p4.type">Mode digitale</span></p>
-        </div>
-      </article>
+        <article class="chapter" data-index="2">
+          <figure class="chapter-img"><img src="assets/maison-atlas.svg" alt="Identité motion — formes textiles animées en boucle" data-i18n-alt="work.p3.alt" loading="lazy" decoding="async"></figure>
+          <p class="chapter-meta-top mono"><span data-i18n="work.p3.role">Motion · Identité</span><span>2025</span><span data-i18n="work.p3.type">Textile</span></p>
+          <h3><a class="chapter-title-link" href="#contact" data-cursor="cursor.view" aria-label="Maison Atlas — demandez le cas complet par email"><span>Maison Atlas</span><span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="chapter-desc" data-i18n="work.p3.desc">Un logo qui ne tient pas sur une carte, mais qui vit en mouvement. Sept boucles courtes, une seule règle : jamais décoratif.</p>
+          <a class="chapter-cta pressable" href="#contact"><span data-i18n="work.cta">Demander le cas complet</span><span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="project reveal">
-        <div class="project-media"><div class="project-tilt">
-          <a href="#contact" data-project-link aria-label="Sahara Solar — demandez le cas complet par email">
-            <figure>
-              <img src="https://picsum.photos/seed/sahara-solar/1400/1050" width="1400" height="1050" loading="lazy" decoding="async"
-                   alt="Film produit CGI — panneau solaire dans un paysage désertique"
-                   data-i18n-alt="work.p5.alt">
-            </figure>
-          </a>
-        </div></div>
-        <div class="project-info">
-          <p class="project-no">(05)</p>
-          <h3 class="project-title"><span>Sahara Solar</span><span class="arrow" aria-hidden="true">→</span></h3>
-          <p class="project-desc" data-i18n="work.p5.desc">Expliquer un panneau solaire sans une seule échelle, un seul graphique. Juste la lumière, le sable, et le silence.</p>
-          <p class="project-meta"><span data-i18n="work.p5.role">CGI produit · Film</span><span>2024</span><span data-i18n="work.p5.type">Énergie</span></p>
-        </div>
-      </article>
+        <article class="chapter" data-index="3">
+          <figure class="chapter-img"><img src="assets/kinetic.svg" alt="Défilé digital en temps réel — silhouettes et tissus simulés" data-i18n-alt="work.p4.alt" loading="lazy" decoding="async"></figure>
+          <p class="chapter-meta-top mono"><span data-i18n="work.p4.role">Temps réel · 3D</span><span>2024</span><span data-i18n="work.p4.type">Mode digitale</span></p>
+          <h3><a class="chapter-title-link" href="#contact" data-cursor="cursor.view" aria-label="Kinetic — demandez le cas complet par email"><span>Kinetic</span><span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="chapter-desc" data-i18n="work.p4.desc">Un défilé qui n'a jamais eu lieu, vu par 2,1 millions de personnes. Tissus simulés, caméra libre, navigateur comme salle.</p>
+          <a class="chapter-cta pressable" href="#contact"><span data-i18n="work.cta">Demander le cas complet</span><span aria-hidden="true">↗</span></a>
+        </article>
 
+        <article class="chapter" data-index="4">
+          <figure class="chapter-img"><img src="assets/sahara-solar.svg" alt="Film produit CGI — panneau solaire dans un paysage désertique" data-i18n-alt="work.p5.alt" loading="lazy" decoding="async"></figure>
+          <p class="chapter-meta-top mono"><span data-i18n="work.p5.role">CGI produit · Film</span><span>2024</span><span data-i18n="work.p5.type">Énergie</span></p>
+          <h3><a class="chapter-title-link" href="#contact" data-cursor="cursor.view" aria-label="Sahara Solar — demandez le cas complet par email"><span>Sahara Solar</span><span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="chapter-desc" data-i18n="work.p5.desc">Expliquer un panneau solaire sans une seule échelle, un seul graphique. Juste la lumière, le sable, et le silence.</p>
+          <a class="chapter-cta pressable" href="#contact"><span data-i18n="work.cta">Demander le cas complet</span><span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
+<!-- ================= SERVICES LAB ================= -->
 <section class="services" id="services" aria-labelledby="servicesTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">(02)</span>
+    <div class="sec-head">
       <h2 id="servicesTitle" data-i18n="services.title">Services</h2>
-      <p class="side-note" data-i18n="services.note">Quatre choses. Bien faites, sans les vendre en pack.</p>
+      <p class="side-note" data-i18n="services.note">Quatre choses. Bien faites, sans les vendre en pack. Touchez-les avant d'acheter.</p>
     </div>
-    <ol class="svc-list">
-      <li class="svc reveal">
-        <span class="svc-no">01</span>
-        <h3 data-i18n="services.s1.title">CGI &amp; image de synthèse</h3>
-        <p data-i18n="services.s1.desc">Produits et scènes rendus en 3D, du croquis au rendu final. Pour lancer avant de fabriquer, ou montrer sans studio.</p>
-        <span class="svc-tags" data-i18n-html="services.s1.tags">Rendu produit<br>Lookdev · Scènes</span>
-      </li>
-      <li class="svc reveal" style="--d:.06s">
-        <span class="svc-no">02</span>
-        <h3 data-i18n="services.s2.title">Motion &amp; film</h3>
-        <p data-i18n="services.s2.desc">Des films courts, de 30 à 90 secondes. Lancement, réseaux, ou écran géant — le format change, l'exigence non.</p>
-        <span class="svc-tags" data-i18n-html="services.s2.tags">Film de lancement<br>Social · Boucles</span>
-      </li>
-      <li class="svc reveal" style="--d:.12s">
-        <span class="svc-no">03</span>
-        <h3 data-i18n="services.s3.title">WebGL &amp; sites immersifs</h3>
-        <p data-i18n="services.s3.desc">De la 3D qui tourne dans un navigateur, sans temps de chargement honteux. Je dessine, je modélise, je code.</p>
-        <span class="svc-tags" data-i18n-html="services.s3.tags">Three.js<br>Temps réel · Mobile</span>
-      </li>
-      <li class="svc reveal" style="--d:.18s">
-        <span class="svc-no">04</span>
-        <h3 data-i18n="services.s4.title">Direction créative</h3>
-        <p data-i18n="services.s4.desc">Concept, moodfilms et direction pour petites équipes. Je tranche tôt, pour ne pas débattre tard.</p>
-        <span class="svc-tags" data-i18n-html="services.s4.tags">Concept · DA<br>Moodfilm</span>
-      </li>
-    </ol>
+
+    <div class="lab">
+      <div class="svc-tabs" role="tablist" aria-label="Services" id="svcTabs">
+        <button type="button" class="svc-tab pressable" role="tab" id="tab-s1" aria-selected="true" aria-controls="panel-s1" data-panel="panel-s1">
+          <span class="tab-name" data-i18n="services.s1.tab">Images CGI</span>
+          <span class="tab-outcome" data-i18n="services.s1.outcome">Lancer avant de fabriquer</span>
+        </button>
+        <button type="button" class="svc-tab pressable" role="tab" id="tab-s2" aria-selected="false" aria-controls="panel-s2" data-panel="panel-s2" tabindex="-1">
+          <span class="tab-name" data-i18n="services.s2.tab">Motion</span>
+          <span class="tab-outcome" data-i18n="services.s2.outcome">Un film court, une idée nette</span>
+        </button>
+        <button type="button" class="svc-tab pressable" role="tab" id="tab-s3" aria-selected="false" aria-controls="panel-s3" data-panel="panel-s3" tabindex="-1">
+          <span class="tab-name" data-i18n="services.s3.tab">WebGL temps réel</span>
+          <span class="tab-outcome" data-i18n="services.s3.outcome">De la 3D dans le navigateur</span>
+        </button>
+        <button type="button" class="svc-tab pressable" role="tab" id="tab-s4" aria-selected="false" aria-controls="panel-s4" data-panel="panel-s4" tabindex="-1">
+          <span class="tab-name" data-i18n="services.s4.tab">Direction créative</span>
+          <span class="tab-outcome" data-i18n="services.s4.outcome">La différence avant / après</span>
+        </button>
+      </div>
+
+      <div class="lab-stage">
+        <!-- CGI cube -->
+        <div class="lab-panel active" role="tabpanel" id="panel-s1" aria-labelledby="tab-s1" tabindex="0">
+          <h3 data-i18n="services.s1.title">Lancer avant de fabriquer</h3>
+          <p class="panel-desc" data-i18n="services.s1.desc">Le produit existe en images avant d'exister en stock. Rendu, lookdev et scènes prêts pour le lancement, les réseaux et la presse.</p>
+          <div class="lab-demo">
+            <div class="cube-scene" id="cubeScene" data-cursor="cursor.drag" aria-label="Cube 3D interactif">
+              <div class="cube" id="cube">
+                <div class="face f1">CGI</div><div class="face f2">CGI</div><div class="face f3">CGI</div>
+                <div class="face f4">CGI</div><div class="face f5">CGI</div><div class="face f6">CGI</div>
+              </div>
+            </div>
+            <p class="demo-hint mono" data-i18n="services.s1.hint">Glissez pour tourner — flèches du clavier acceptées</p>
+          </div>
+        </div>
+
+        <!-- Motion scrub -->
+        <div class="lab-panel" role="tabpanel" id="panel-s2" aria-labelledby="tab-s2" tabindex="0" hidden>
+          <h3 data-i18n="services.s2.title">Un film court qui se chorégraphie</h3>
+          <p class="panel-desc" data-i18n="services.s2.desc">30 à 90 secondes pensées comme une chorégraphie : une idée, un mouvement, une fin nette. Avancez le curseur pour lire la séquence.</p>
+          <div class="lab-demo">
+            <div class="motion-stage" aria-hidden="true">
+              <p class="motion-word" id="motionWord" data-i18n="services.s2.demoWord">Lancement</p>
+              <p class="motion-ghost mono">30s → 90s</p>
+              <div class="motion-trackline"></div>
+              <div class="motion-bar" id="motionBar"></div>
+              <div class="motion-dot" id="motionDot"></div>
+            </div>
+            <div class="demo-controls">
+              <button type="button" class="btn-line pressable" id="motionPlay" aria-label="Lire la séquence"><span data-i18n="services.s2.play">Lire</span></button>
+              <input type="range" id="motionRange" class="range-wide" min="0" max="100" value="0" step="0.1" style="flex:1;min-width:160px" aria-label="Avancer dans la séquence">
+            </div>
+            <p class="demo-hint mono"><span data-i18n="services.s2.scrubLabel">Séquence</span> — <span id="motionPct">0%</span></p>
+          </div>
+        </div>
+
+        <!-- WebGL points/wireframe -->
+        <div class="lab-panel" role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" tabindex="0" hidden>
+          <h3 data-i18n="services.s3.title">De la 3D dans le navigateur</h3>
+          <p class="panel-desc" data-i18n="services.s3.desc">Des scènes qui tournent sur la machine du visiteur, sans chargement honteux. Points ou fil de fer, le choix est ici — la performance se lit en direct.</p>
+          <div class="lab-demo">
+            <div class="gl-canvas-wrap">
+              <canvas id="glCanvas" width="640" height="250" aria-hidden="true"></canvas>
+              <p class="fps-readout mono"><span id="fpsValue">--</span> <span data-i18n="services.s3.fps">img/s</span></p>
+            </div>
+            <div class="demo-controls" role="group" aria-label="Mode d'affichage">
+              <button type="button" class="btn-line pressable" id="modePoints" aria-pressed="true"><span data-i18n="services.s3.points">Points</span></button>
+              <button type="button" class="btn-line pressable" id="modeWire" aria-pressed="false"><span data-i18n="services.s3.wireframe">Fil de fer</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Before / after -->
+        <div class="lab-panel" role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" tabindex="0" hidden>
+          <h3 data-i18n="services.s4.title">La direction se voit avant / après</h3>
+          <p class="panel-desc" data-i18n="services.s4.desc">La même image, trois décisions : lumière, contraste, matière. Glissez pour comparer le plat et le dirigé.</p>
+          <div class="lab-demo">
+            <div class="ba-stage" id="baStage" data-cursor="cursor.drag">
+              <img class="ba-directed" src="assets/maison-atlas.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="ba-before" id="baBefore" src="assets/maison-atlas.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="ba-chip left" data-i18n="services.s4.before">Avant</span>
+              <span class="ba-chip right" data-i18n="services.s4.after">Après</span>
+              <div class="ba-handle" id="baHandle"><span class="ba-knob" aria-hidden="true">↔</span></div>
+            </div>
+            <input type="range" id="baRange" class="range-wide" min="0" max="100" value="50" step="0.5" style="margin-top:1.1rem" aria-label="Comparer avant et après">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-cta">
+      <p data-i18n="services.ctaLine">Un projet, un délai, un budget encore flou ? Écrivez-moi deux lignes. Je réponds avec un plan et un prix.</p>
+      <a class="btn-solid pressable js-email-link" href="mailto:bonjour@elhamassiferdaous.studio"><span data-i18n="services.ctaButton">Écrire un message</span><span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ================= ABOUT ================= -->
 <section id="about" aria-labelledby="aboutTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="index">(03)</span>
+    <div class="sec-head">
       <h2 id="aboutTitle" data-i18n="about.title">À propos</h2>
     </div>
     <div class="about-grid">
-      <div class="about-portrait reveal">
+      <div class="about-portrait">
         <!-- TODO(you): replace with your real portrait -->
         <figure>
-          <img src="https://picsum.photos/seed/portrait-elhamassiferdaous/900/1125" width="900" height="1125" loading="lazy" decoding="async"
+          <img src="assets/studio-portrait.svg" width="900" height="1125" loading="lazy" decoding="async"
                alt="Portrait de elhamassiferdaous, en noir et blanc"
                data-i18n-alt="about.portrait.alt">
         </figure>
         <figcaption class="mono" data-i18n="about.portrait.caption">Casablanca — là où la lumière fait le travail</figcaption>
       </div>
-      <div class="about-text reveal" style="--d:.1s">
-        <p class="about-lead" data-i18n-html="about.lead">Je ne fais pas de 3D décorative. Chaque image a un travail : vendre, expliquer, ou <em>rester en tête</em>.</p>
+      <div class="about-text">
+        <p class="about-lead" id="aboutLead" data-i18n-html="about.lead">Je ne fais pas de 3D décorative. Chaque image a un travail : vendre, expliquer, ou <em>rester en tête</em>.</p>
         <p class="about-body" data-i18n="about.body">Huit ans entre studios, agences et projets en solo m'ont appris une chose : la technique ne se voit que quand elle s'oublie. Je livre des images finies, des scènes qui tournent vite, et des réponses courtes. Si une image ne sert ni à vendre ni à expliquer, je la supprime — et je recommence.</p>
         <dl class="about-lists">
           <div class="about-row">
@@ -593,12 +789,10 @@ footer{border-top:1px solid var(--line);padding-top:clamp(4.5rem,9vw,8rem);overf
     <div class="footer-bar mono">
       <span>© <span class="js-year">2026</span> elhamassiferdaous</span>
       <span><span data-i18n="footer.local">Casablanca</span> — <span class="js-clock">--:--:--</span></span>
-      <a class="to-top" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
+      <a class="to-top pressable" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>
-
-<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script>
@@ -614,13 +808,10 @@ const CONFIG = {
 
 /* =====================================================================
    I18N — typed dictionary. Every visible string lives here.
+   Copy diagnosis (copywriting skill, situation B): the draft already has
+   a real voice — dry, short, first person. Keep its argument and
+   vocabulary; only fix structure and add the missing decision points.
    ===================================================================== */
-/**
- * @typedef {Object} Dict
- * @property {string} title
- * @property {string} metaDescription
- * @property {string} navWork .. all copy keys are flat strings
- */
 /** @type {{fr: Record<string,string>, en: Record<string,string>}} */
 const I18N = {
   fr: {
@@ -629,14 +820,18 @@ const I18N = {
     "a11y.skip": "Aller aux projets",
     "nav.work": "Travaux", "nav.services": "Services", "nav.about": "À propos", "nav.contact": "Contact",
     "nav.toggleLabel": "Switch language to English",
-    "hero.eyebrow": "Artiste 3D & développeur créatif — Casablanca (GMT+1)",
     "hero.l1": "Je fais", "hero.l2": "des images", "hero.l3": "qui restent",
     "hero.sub": "CGI, motion et WebGL pour des marques qui préfèrent être <strong>remarquées</strong> que likées.",
     "hero.cta": "Voir les projets",
+    "hero.hint": "Glisser pour tourner",
     "hero.availability": "Disponible dès janvier 2027",
+    "hero.roleCity": "Artiste 3D & développeur créatif — Casablanca (GMT+1)",
     "hero.local": "Heure locale", "hero.scroll": "Faire défiler",
+    "craft.line": "<span>CGI</span><b>·</b><span>Motion</span><b>·</b><span>WebGL</span><b>·</b><span>Direction créative</span>",
+    "cursor.view": "Voir", "cursor.drag": "Glisser",
     "work.title": "Travaux sélectionnés",
     "work.note": "Cinq projets, trois ans, zéro image de stock.",
+    "work.cta": "Demander le cas complet",
     "work.p1.alt": "Campagne CGI pour un parfum — flacon et éclats minéraux sur fond sombre",
     "work.p1.desc": "Soixante secondes d'images générées en 3D pour un lancement qui devait sentir le désert. Pas le labo.",
     "work.p1.role": "CGI · Direction", "work.p1.type": "Lancement parfum",
@@ -653,19 +848,26 @@ const I18N = {
     "work.p5.desc": "Expliquer un panneau solaire sans une seule échelle, un seul graphique. Juste la lumière, le sable, et le silence.",
     "work.p5.role": "CGI produit · Film", "work.p5.type": "Énergie",
     "services.title": "Services",
-    "services.note": "Quatre choses. Bien faites, sans les vendre en pack.",
-    "services.s1.title": "CGI & image de synthèse",
-    "services.s1.desc": "Produits et scènes rendus en 3D, du croquis au rendu final. Pour lancer avant de fabriquer, ou montrer sans studio.",
-    "services.s1.tags": "Rendu produit<br>Lookdev · Scènes",
-    "services.s2.title": "Motion & film",
-    "services.s2.desc": "Des films courts, de 30 à 90 secondes. Lancement, réseaux, ou écran géant — le format change, l'exigence non.",
-    "services.s2.tags": "Film de lancement<br>Social · Boucles",
-    "services.s3.title": "WebGL & sites immersifs",
-    "services.s3.desc": "De la 3D qui tourne dans un navigateur, sans temps de chargement honteux. Je dessine, je modélise, je code.",
-    "services.s3.tags": "Three.js<br>Temps réel · Mobile",
-    "services.s4.title": "Direction créative",
-    "services.s4.desc": "Concept, moodfilms et direction pour petites équipes. Je tranche tôt, pour ne pas débattre tard.",
-    "services.s4.tags": "Concept · DA<br>Moodfilm",
+    "services.note": "Quatre choses. Bien faites, sans les vendre en pack. Touchez-les avant d'acheter.",
+    "services.s1.tab": "Images CGI", "services.s1.outcome": "Lancer avant de fabriquer",
+    "services.s1.title": "Lancer avant de fabriquer",
+    "services.s1.desc": "Le produit existe en images avant d'exister en stock. Rendu, lookdev et scènes prêts pour le lancement, les réseaux et la presse.",
+    "services.s1.hint": "Glissez pour tourner — flèches du clavier acceptées",
+    "services.s2.tab": "Motion", "services.s2.outcome": "Un film court, une idée nette",
+    "services.s2.title": "Un film court qui se chorégraphie",
+    "services.s2.desc": "30 à 90 secondes pensées comme une chorégraphie : une idée, un mouvement, une fin nette. Avancez le curseur pour lire la séquence.",
+    "services.s2.play": "Lire", "services.s2.pause": "Pause",
+    "services.s2.scrubLabel": "Avancer dans la séquence", "services.s2.demoWord": "Lancement",
+    "services.s3.tab": "WebGL temps réel", "services.s3.outcome": "De la 3D dans le navigateur",
+    "services.s3.title": "De la 3D dans le navigateur",
+    "services.s3.desc": "Des scènes qui tournent sur la machine du visiteur, sans chargement honteux. Points ou fil de fer, le choix est ici — la performance se lit en direct.",
+    "services.s3.points": "Points", "services.s3.wireframe": "Fil de fer", "services.s3.fps": "img/s",
+    "services.s4.tab": "Direction créative", "services.s4.outcome": "La différence avant / après",
+    "services.s4.title": "La direction se voit avant / après",
+    "services.s4.desc": "La même image, trois décisions : lumière, contraste, matière. Glissez pour comparer le plat et le dirigé.",
+    "services.s4.before": "Avant", "services.s4.after": "Après",
+    "services.ctaLine": "Un projet, un délai, un budget encore flou ? Écrivez-moi deux lignes. Je réponds avec un plan et un prix.",
+    "services.ctaButton": "Écrire un message",
     "about.title": "À propos",
     "about.portrait.alt": "Portrait de elhamassiferdaous, en noir et blanc",
     "about.portrait.caption": "Casablanca — là où la lumière fait le travail",
@@ -688,14 +890,18 @@ const I18N = {
     "a11y.skip": "Skip to projects",
     "nav.work": "Work", "nav.services": "Services", "nav.about": "About", "nav.contact": "Contact",
     "nav.toggleLabel": "Basculer la langue en français",
-    "hero.eyebrow": "3D artist & creative developer — Casablanca (GMT+1)",
     "hero.l1": "I make", "hero.l2": "images that", "hero.l3": "stick around",
     "hero.sub": "CGI, motion and WebGL for brands that would rather be <strong>noticed</strong> than liked.",
     "hero.cta": "See the work",
+    "hero.hint": "Drag to rotate",
     "hero.availability": "Available from January 2027",
+    "hero.roleCity": "3D artist & creative developer — Casablanca (GMT+1)",
     "hero.local": "Local time", "hero.scroll": "Scroll",
+    "craft.line": "<span>CGI</span><b>·</b><span>Motion</span><b>·</b><span>WebGL</span><b>·</b><span>Creative direction</span>",
+    "cursor.view": "View", "cursor.drag": "Drag",
     "work.title": "Selected work",
     "work.note": "Five projects, three years, zero stock imagery.",
+    "work.cta": "Request the full case",
     "work.p1.alt": "CGI campaign for a perfume — bottle and mineral shards on a dark background",
     "work.p1.desc": "Sixty seconds of generated 3D for a launch that had to smell like the desert. Not the laboratory.",
     "work.p1.role": "CGI · Direction", "work.p1.type": "Fragrance launch",
@@ -712,19 +918,26 @@ const I18N = {
     "work.p5.desc": "Explaining a solar panel without a single scale or chart. Just light, sand, and silence.",
     "work.p5.role": "Product CGI · Film", "work.p5.type": "Energy",
     "services.title": "Services",
-    "services.note": "Four things. Done properly, not sold as a bundle.",
-    "services.s1.title": "CGI & synthetic imagery",
-    "services.s1.desc": "Products and scenes rendered in 3D, from sketch to final frame. Launch before you manufacture, or show without a studio.",
-    "services.s1.tags": "Product rendering<br>Lookdev · Scenes",
-    "services.s2.title": "Motion & film",
-    "services.s2.desc": "Short films, 30 to 90 seconds. Launch, social, or a giant screen — the format changes, the standard does not.",
-    "services.s2.tags": "Launch film<br>Social · Loops",
-    "services.s3.title": "WebGL & immersive sites",
-    "services.s3.desc": "3D that runs in a browser without a shameful load time. I design it, model it, and code it.",
-    "services.s3.tags": "Three.js<br>Real-time · Mobile",
-    "services.s4.title": "Creative direction",
-    "services.s4.desc": "Concept, moodfilms and direction for small teams. I decide early so we do not argue late.",
-    "services.s4.tags": "Concept · Art direction<br>Moodfilm",
+    "services.note": "Four things. Done properly, not sold as a bundle. Touch them before you buy.",
+    "services.s1.tab": "CGI imagery", "services.s1.outcome": "Launch before you manufacture",
+    "services.s1.title": "Launch before you manufacture",
+    "services.s1.desc": "The product exists in images before it exists in stock. Rendering, lookdev and scenes ready for launch, social and press.",
+    "services.s1.hint": "Drag to rotate — arrow keys accepted",
+    "services.s2.tab": "Motion", "services.s2.outcome": "A short film, one clear idea",
+    "services.s2.title": "A short film, choreographed",
+    "services.s2.desc": "30 to 90 seconds composed as choreography: one idea, one movement, one clean ending. Move the slider to read the sequence.",
+    "services.s2.play": "Play", "services.s2.pause": "Pause",
+    "services.s2.scrubLabel": "Scrub the sequence", "services.s2.demoWord": "Launch",
+    "services.s3.tab": "Real-time WebGL", "services.s3.outcome": "3D in the browser",
+    "services.s3.title": "3D in the browser",
+    "services.s3.desc": "Scenes that run on the visitor's machine, without a shameful load time. Points or wireframe, the choice is here — performance reads live.",
+    "services.s3.points": "Points", "services.s3.wireframe": "Wireframe", "services.s3.fps": "fps",
+    "services.s4.tab": "Creative direction", "services.s4.outcome": "The before / after difference",
+    "services.s4.title": "Direction shows in before / after",
+    "services.s4.desc": "The same image, three decisions: light, contrast, material. Drag to compare flat against directed.",
+    "services.s4.before": "Before", "services.s4.after": "After",
+    "services.ctaLine": "A project, a deadline, a budget still fuzzy? Send me two lines. I reply with a plan and a price.",
+    "services.ctaButton": "Write a message",
     "about.title": "About",
     "about.portrait.alt": "Portrait of elhamassiferdaous, in black and white",
     "about.portrait.caption": "Casablanca — where the light does the work",
@@ -744,107 +957,106 @@ const I18N = {
 };
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-/** Apply a language to the whole document. */
-function applyLang(lang){
-  const dict = I18N[lang] || I18N.fr;
+/* ---------- word-highlight (About statement) ---------- */
+const leadEl = document.getElementById("aboutLead");
+function splitWords(el){
+  const walk = (node) => {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
+          else {
+            const s = document.createElement("span");
+            s.className = "w"; s.textContent = part;
+            frag.appendChild(s);
+          }
+        });
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === Node.ELEMENT_NODE) walk(child);
+    });
+  };
+  walk(el);
+}
+function updateWordHighlight(){
+  if (!leadEl) return;
+  const words = leadEl.querySelectorAll(".w");
+  if (reducedMotion.matches) { words.forEach(w => w.classList.add("lit")); return; }
+  const r = leadEl.getBoundingClientRect();
+  const vh = window.innerHeight;
+  // Light words as the statement travels through the lower viewport band —
+  // based on viewport travel, not element height, so stacked mobile layouts work too.
+  const progress = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.42)));
+  const lit = Math.round(progress * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+}
+
+/* ---------- language ---------- */
+let lang = (() => {
+  try {
+    const saved = localStorage.getItem(CONFIG.langKey);
+    if (saved === "fr" || saved === "en") return saved;
+  } catch (e) { /* ignore */ }
+  return "fr";
+})();
+
+function applyLang(next){
+  lang = next === "en" ? "en" : "fr";
+  const dict = I18N[lang];
   document.documentElement.lang = lang;
   document.title = dict["title"];
-
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute("content", dict["metaDescription"]);
-  const ogDesc = document.querySelector('meta[property="og:description"]');
-  if (ogDesc) ogDesc.setAttribute("content", dict["metaDescription"]);
-  const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute("content", dict["title"]);
-  const ogLocale = document.querySelector('meta[property="og:locale"]');
-  if (ogLocale) ogLocale.setAttribute("content", lang === "fr" ? "fr_FR" : "en_US");
+  const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+  setMeta('meta[name="description"]', "content", dict["metaDescription"]);
+  setMeta('meta[property="og:description"]', "content", dict["metaDescription"]);
+  setMeta('meta[property="og:title"]', "content", dict["title"]);
+  setMeta('meta[property="og:locale"]', "content", lang === "fr" ? "fr_FR" : "en_US");
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key] !== undefined) el.textContent = dict[key];
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
   });
   document.querySelectorAll("[data-i18n-html]").forEach(el => {
-    const key = el.getAttribute("data-i18n-html");
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
   });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => {
-    const key = el.getAttribute("data-i18n-alt");
-    if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+    const k = el.getAttribute("data-i18n-alt");
+    if (dict[k] !== undefined) el.setAttribute("alt", dict[k]);
   });
-
   document.querySelectorAll(".lang-opt").forEach(el => {
     const active = el.getAttribute("data-lang-opt") === lang;
     el.classList.toggle("active", active);
-    el.setAttribute("aria-hidden", active ? "false" : "true");
   });
   const toggle = document.getElementById("langToggle");
   if (toggle) toggle.setAttribute("aria-label", dict["nav.toggleLabel"]);
   const mailBig = document.querySelector(".footer-big");
   if (mailBig) mailBig.setAttribute("aria-label", dict["footer.mailAria"]);
-
-  try { localStorage.setItem(CONFIG.langKey, lang); } catch (e) { /* private mode — fine */ }
+  const range = document.getElementById("motionRange");
+  if (range) range.setAttribute("aria-label", dict["services.s2.scrubLabel"]);
+  const baRange = document.getElementById("baRange");
+  const baLabel = document.querySelector(".ba-stage");
+  if (baRange) baRange.setAttribute("aria-label", (dict["services.s4.before"] + " / " + dict["services.s4.after"]));
+  // play button label follows its current state
+  syncPlayLabel();
+  try { localStorage.setItem(CONFIG.langKey, lang); } catch (e) { /* private mode */ }
+  if (leadEl) { splitWords(leadEl); updateWordHighlight(); }
 }
+document.getElementById("langToggle").addEventListener("click", () => applyLang(lang === "fr" ? "en" : "fr"));
 
-function currentLang(){
-  try {
-    const saved = localStorage.getItem(CONFIG.langKey);
-    if (saved === "fr" || saved === "en") return saved;
-  } catch (e) { /* ignore */ }
-  return "fr"; // French is the default (per spec) unless a saved choice exists
-}
-
-let lang = currentLang();
-applyLang(lang);
-
-document.getElementById("langToggle").addEventListener("click", () => {
-  lang = lang === "fr" ? "en" : "fr";
-  applyLang(lang);
-});
-
-/* Email single-source wiring (CONFIG.email) */
-document.querySelectorAll(".js-email, .js-email-link").forEach(a => {
-  a.setAttribute("href", "mailto:" + CONFIG.email);
-});
+/* Email single-source wiring */
+document.querySelectorAll(".js-email, .js-email-link").forEach(a => a.setAttribute("href", "mailto:" + CONFIG.email));
 document.querySelectorAll(".js-email").forEach(el => { el.textContent = CONFIG.email; });
 
-/* ============ NAV STATE ============ */
+/* ---------- nav state ---------- */
 const nav = document.getElementById("siteNav");
 const onScrollNav = () => nav.classList.toggle("scrolled", window.scrollY > 12);
 window.addEventListener("scroll", onScrollNav, { passive: true });
 onScrollNav();
 
-/* ============ SCROLL REVEALS ============ */
-const revealEls = document.querySelectorAll(".reveal:not(.in)");
-if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealEls.forEach(el => el.classList.add("in"));
-} else {
-  const revealIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  revealEls.forEach(el => revealIO.observe(el));
-}
-
-/* ============ PROJECT TILT (3D CSS, 2–6deg, disabled for reduced motion / touch) ============ */
-if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
-  document.querySelectorAll(".project").forEach(card => {
-    const stage = card.querySelector(".project-media");
-    const tiltEl = card.querySelector(".project-tilt");
-    if (!stage || !tiltEl) return;
-    const MAX = 4; // degrees — subtle by design
-    stage.addEventListener("pointermove", e => {
-      const r = stage.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      tiltEl.style.transform = `rotateY(${(px * MAX * 2).toFixed(2)}deg) rotateX(${(-py * MAX * 2).toFixed(2)}deg)`;
-    });
-    stage.addEventListener("pointerleave", () => { tiltEl.style.transform = "rotateY(0deg) rotateX(0deg)"; });
-  });
-}
-
-/* ============ CLOCK (Africa/Casablanca) + YEAR ============ */
+/* ---------- clock + year ---------- */
 const clockFmt = new Intl.DateTimeFormat("fr-FR", {
   hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Africa/Casablanca"
 });
@@ -852,13 +1064,339 @@ function tickClock(){
   const now = clockFmt.format(new Date());
   document.querySelectorAll(".js-clock").forEach(el => { el.textContent = now; });
 }
-tickClock();
-setInterval(tickClock, 1000);
+tickClock(); setInterval(tickClock, 1000);
 document.querySelectorAll(".js-year").forEach(el => { el.textContent = new Date().getFullYear(); });
 
-/* ============ MARQUEE: duplicate track for a seamless loop ============ */
-const track = document.getElementById("marqueeTrack");
-if (track) track.appendChild(track.children[0].cloneNode(true));
+/* =====================================================================
+   PINNED CHAPTERS — sticky stage scrubbed by chapter position.
+   Each image "develops" once (film look: grey/blur → colour/sharp).
+   ===================================================================== */
+const chapters = [...document.querySelectorAll(".chapter")];
+const stageImgs = [...document.querySelectorAll(".stage-img")];
+const stageTitle = document.getElementById("stageTitle");
+const stageIndex = document.getElementById("stageIndex");
+const stageFill = document.getElementById("stageProgressFill");
+const developed = new Set();
+function setActiveChapter(i){
+  chapters.forEach((c, ci) => c.classList.toggle("active", ci === i));
+  stageImgs.forEach((s, si) => s.classList.toggle("active", si === i));
+  const titleEl = chapters[i] && chapters[i].querySelector(".chapter-title-link span");
+  if (titleEl && stageTitle) stageTitle.textContent = titleEl.textContent;
+  if (stageIndex) stageIndex.textContent = String(i + 1).padStart(2, "0") + " / " + String(chapters.length).padStart(2, "0");
+  if (stageFill) stageFill.style.transform = "scaleX(" + ((i + 1) / chapters.length) + ")";
+  if (!developed.has(i)) {
+    developed.add(i);
+    // small delay so the clip reveal starts before the develop, like film coming up
+    setTimeout(() => { if (stageImgs[i]) stageImgs[i].classList.add("developed"); }, 180);
+  }
+}
+if (chapters.length && "IntersectionObserver" in window && !reducedMotion.matches) {
+  const chapterIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setActiveChapter(Number(e.target.dataset.index));
+    });
+  }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+  chapters.forEach(c => chapterIO.observe(c));
+} else {
+  chapters.forEach((c, i) => { c.classList.add("active"); if (stageImgs[i]) { stageImgs[i].classList.add("active", "developed"); } });
+  setActiveChapter(0);
+}
+
+/* =====================================================================
+   SERVICES LAB — tablist + four interactive demonstrations.
+   Motion rules (apple/emil/feather): respond on pointer-down, track 1:1
+   with pointer capture, hand velocity to the spring on release,
+   animate from the presentation value, never lock input mid-gesture.
+   ===================================================================== */
+const tabs = [...document.querySelectorAll(".svc-tab")];
+const panels = tabs.map(t => document.getElementById(t.dataset.panel));
+let activePanel = 0;
+function selectTab(i, focus){
+  activePanel = (i + tabs.length) % tabs.length;
+  tabs.forEach((t, ti) => {
+    const on = ti === activePanel;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    if (panels[ti]) { panels[ti].classList.toggle("active", on); panels[ti].hidden = !on; }
+  });
+  if (focus) tabs[activePanel].focus();
+  if (activePanel === 2) glStart(); else glStop();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(i, false));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); selectTab(i + 1, true); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); selectTab(i - 1, true); }
+    if (e.key === "Home") { e.preventDefault(); selectTab(0, true); }
+    if (e.key === "End") { e.preventDefault(); selectTab(tabs.length - 1, true); }
+  });
+});
+
+/* ---------- 1 · CGI cube (drag + velocity inertia + keyboard) ---------- */
+(function initCube(){
+  const sceneEl = document.getElementById("cubeScene");
+  const cube = document.getElementById("cube");
+  if (!sceneEl || !cube) return;
+  let rx = -18, ry = 32, vx = 0, vy = 0, dragging = false, px = 0, py = 0, raf = null, idleTimer = null;
+  function apply(){ cube.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)"; }
+  function spin(){
+    if (dragging) { raf = null; return; }
+    ry += vy; rx += vx; vy *= 0.94; vx *= 0.94;
+    rx = Math.max(-80, Math.min(80, rx));
+    apply();
+    if (Math.abs(vy) > 0.001 || Math.abs(vx) > 0.001) raf = requestAnimationFrame(spin);
+    else raf = null;
+  }
+  function kick(){ if (!reducedMotion.matches && raf === null) raf = requestAnimationFrame(spin); }
+  sceneEl.addEventListener("pointerdown", e => {
+    dragging = true; px = e.clientX; py = e.clientY; vx = 0; vy = 0;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    sceneEl.setPointerCapture(e.pointerId);
+  });
+  sceneEl.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - px, dy = e.clientY - py;
+    px = e.clientX; py = e.clientY;
+    ry += dx * 0.45; rx += dy * 0.35;
+    rx = Math.max(-80, Math.min(80, rx));
+    vy = dx * 0.45; vx = dy * 0.35;
+    apply();
+  });
+  const release = () => { if (dragging) { dragging = false; kick(); } };
+  sceneEl.addEventListener("pointerup", release);
+  sceneEl.addEventListener("pointercancel", release);
+  sceneEl.addEventListener("keydown", e => {
+    const step = 14;
+    if (e.key === "ArrowRight") { ry += step; e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { ry -= step; e.preventDefault(); }
+    else if (e.key === "ArrowDown") { rx = Math.min(80, rx + step); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { rx = Math.max(-80, rx - step); e.preventDefault(); }
+    else return;
+    vx = 0; vy = 0; apply();
+  });
+  const panel1 = document.getElementById("panel-s1");
+  sceneEl.setAttribute("tabindex", "0");
+  sceneEl.setAttribute("role", "application");
+  sceneEl.setAttribute("aria-label", "Cube 3D — glisser ou flèches du clavier pour tourner");
+  apply();
+  if (panel1) new IntersectionObserver(en => { if (!en[0].isIntersecting && raf) { cancelAnimationFrame(raf); raf = null; } }, { threshold: .05 }).observe(panel1);
+})();
+
+/* ---------- 2 · Motion scrub (deterministic timeline, play/pause) ---------- */
+const motionRange = document.getElementById("motionRange");
+const motionBar = document.getElementById("motionBar");
+const motionDot = document.getElementById("motionDot");
+const motionWord = document.getElementById("motionWord");
+const motionPct = document.getElementById("motionPct");
+const motionPlay = document.getElementById("motionPlay");
+let motionPlaying = false, motionRAF = null, motionStart = 0, motionFrom = 0;
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function renderMotion(p){
+  p = Math.max(0, Math.min(1, p));
+  const track = motionBar ? motionBar.clientWidth : 0;
+  if (motionBar) motionBar.style.transform = "scaleX(" + p + ")";
+  if (motionDot) motionDot.style.transform = "translate(" + (p * track - 7.5) + "px,-50%)";
+  if (motionWord) {
+    const lp = Math.max(0, Math.min(1, (p - .55) / .45));
+    motionWord.style.opacity = String(0.25 + lp * 0.75);
+    motionWord.style.color = lp > .02 ? "var(--ink)" : "var(--muted)";
+    motionWord.style.transform = "translateY(" + ((1 - lp) * 8) + "px)";
+  }
+  if (motionRange) motionRange.value = String(p * 100);
+  if (motionPct) motionPct.textContent = Math.round(p * 100) + "%";
+}
+function syncPlayLabel(){
+  if (!motionPlay) return;
+  const dict = I18N[lang];
+  const label = motionPlaying ? dict["services.s2.pause"] : dict["services.s2.play"];
+  motionPlay.querySelector("[data-i18n]").textContent = label;
+  motionPlay.setAttribute("aria-label", label);
+}
+function stopMotionPlay(){
+  motionPlaying = false;
+  if (motionRAF) { cancelAnimationFrame(motionRAF); motionRAF = null; }
+  syncPlayLabel();
+}
+if (motionRange) {
+  motionRange.addEventListener("input", () => { stopMotionPlay(); renderMotion(Number(motionRange.value) / 100); });
+}
+if (motionPlay) {
+  motionPlay.addEventListener("click", () => {
+    if (motionPlaying) { stopMotionPlay(); return; }
+    if (reducedMotion.matches) { renderMotion(1); return; }
+    const from = Number(motionRange.value) / 100;
+    const duration = 3200 * (1 - from);
+    motionPlaying = true; syncPlayLabel();
+    motionStart = performance.now(); motionFrom = from;
+    const stepMotion = now => {
+      if (!motionPlaying) return;
+      const t = Math.min(1, (now - motionStart) / Math.max(duration, 1));
+      renderMotion(motionFrom + (1 - motionFrom) * easeInOut(t));
+      if (t < 1 && motionPlaying) motionRAF = requestAnimationFrame(stepMotion);
+      else stopMotionPlay();
+    };
+    motionRAF = requestAnimationFrame(stepMotion);
+  });
+}
+window.addEventListener("resize", () => { if (motionRange) renderMotion(Number(motionRange.value) / 100); });
+renderMotion(0);
+
+/* ---------- 3 · Canvas sphere (points / wireframe, live FPS) ---------- */
+const glCanvas = document.getElementById("glCanvas");
+const fpsValue = document.getElementById("fpsValue");
+const modePoints = document.getElementById("modePoints");
+const modeWire = document.getElementById("modeWire");
+let glMode = "points", glRAF = null, glStarted = false;
+const SPHERE_PTS = [];
+(function buildSphere(){
+  const N = 520, ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
+    SPHERE_PTS.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+  }
+})();
+function drawSphere(ctx, t){
+  const W = glCanvas.width, H = glCanvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.36;
+  ctx.clearRect(0, 0, W, H);
+  const ay = t * 0.00035, ax = 0.42;
+  const proj = p => {
+    const x1 = p[0] * Math.cos(ay) + p[2] * Math.sin(ay);
+    const z1 = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay);
+    const y2 = p[1] * Math.cos(ax) - z1 * Math.sin(ax);
+    const z2 = p[1] * Math.sin(ax) + z1 * Math.cos(ax);
+    return [cx + x1 * R, cy + y2 * R, z2];
+  };
+  if (glMode === "points") {
+    const sorted = SPHERE_PTS.map(proj).sort((a, b) => a[2] - b[2]);
+    for (const q of sorted) {
+      const d = (q[2] + 1) / 2;
+      ctx.fillStyle = d > .72 ? "rgba(255,90,38,.95)" : "rgba(236,231,221," + (0.25 + d * 0.7).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(q[0], q[1], 1.1 + d * 1.8, 0, 6.283); ctx.fill();
+    }
+  } else {
+    ctx.strokeStyle = "rgba(255,125,77,.75)"; ctx.lineWidth = 1;
+    for (let ring = 1; ring < 6; ring++) {
+      ctx.beginPath();
+      for (let a = 0; a <= 40; a++) {
+        const th = (a / 40) * Math.PI * 2;
+        const q = proj([Math.cos(th), -1 + ring * 0.32, Math.sin(th)]);
+        a === 0 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]);
+      }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(236,231,221,.28)";
+    for (let m = 0; m < 8; m++) {
+      ctx.beginPath();
+      for (let a = 0; a <= 40; a++) {
+        const ph = (a / 40) * Math.PI;
+        const q = proj([Math.sin(ph) * Math.cos(m * Math.PI / 4), Math.cos(ph), Math.sin(ph) * Math.sin(m * Math.PI / 4)]);
+        a === 0 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]);
+      }
+      ctx.stroke();
+    }
+  }
+}
+let glFrames = 0, glLastFpsT = performance.now();
+function glLoop(t){
+  if (!glStarted) return;
+  drawSphere(glCanvas.getContext("2d"), t);
+  glFrames++;
+  if (t - glLastFpsT >= 1000) {
+    if (fpsValue) fpsValue.textContent = String(glFrames);
+    glFrames = 0; glLastFpsT = t;
+  }
+  if (!reducedMotion.matches) glRAF = requestAnimationFrame(glLoop);
+  else glRAF = null;
+}
+function glStart(){
+  if (!glCanvas || glStarted) return;
+  glStarted = true; glLastFpsT = performance.now(); glFrames = 0;
+  if (reducedMotion.matches) { drawSphere(glCanvas.getContext("2d"), 1200); if (fpsValue) fpsValue.textContent = "—"; return; }
+  glRAF = requestAnimationFrame(glLoop);
+}
+function glStop(){
+  glStarted = false;
+  if (glRAF) { cancelAnimationFrame(glRAF); glRAF = null; }
+}
+function setGlMode(mode){
+  glMode = mode;
+  if (modePoints) modePoints.setAttribute("aria-pressed", mode === "points" ? "true" : "false");
+  if (modeWire) modeWire.setAttribute("aria-pressed", mode === "wire" ? "true" : "false");
+  if (glStarted && reducedMotion.matches) drawSphere(glCanvas.getContext("2d"), 1200);
+}
+if (modePoints) modePoints.addEventListener("click", () => setGlMode("points"));
+if (modeWire) modeWire.addEventListener("click", () => setGlMode("wire"));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) glStop();
+  else if (activePanel === 2) glStart();
+});
+
+/* ---------- 4 · Before / after (clip-path comparison, drag + range) ---------- */
+(function initBA(){
+  const stage = document.getElementById("baStage");
+  const before = document.getElementById("baBefore");
+  const handle = document.getElementById("baHandle");
+  const range = document.getElementById("baRange");
+  if (!stage || !before || !handle || !range) return;
+  let dragging = false;
+  function setBA(p){
+    p = Math.max(0, Math.min(1, p));
+    before.style.clipPath = "inset(0 " + ((1 - p) * 100).toFixed(1) + "% 0 0)";
+    handle.style.left = (p * 100).toFixed(1) + "%";
+    range.value = String(p * 100);
+  }
+  function fromEvent(e){
+    const r = stage.getBoundingClientRect();
+    setBA((e.clientX - r.left) / r.width);
+  }
+  stage.addEventListener("pointerdown", e => { dragging = true; stage.setPointerCapture(e.pointerId); fromEvent(e); });
+  stage.addEventListener("pointermove", e => { if (dragging) fromEvent(e); });
+  const end = () => { dragging = false; };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  range.addEventListener("input", () => setBA(Number(range.value) / 100));
+  setBA(0.5);
+})();
+
+/* ---------- scroll: word-highlight ---------- */
+let wordTicking = false;
+function onScrollWords(){
+  if (wordTicking) return;
+  wordTicking = true;
+  requestAnimationFrame(() => { updateWordHighlight(); wordTicking = false; });
+}
+window.addEventListener("scroll", onScrollWords, { passive: true });
+window.addEventListener("resize", onScrollWords);
+
+/* ---------- cursor ring (spring lag, grows on labelled targets) ---------- */
+(function initCursor(){
+  const ring = document.getElementById("cursorRing");
+  if (!ring || !finePointer.matches || reducedMotion.matches) return;
+  const label = ring.querySelector(".ring-label");
+  let tx = -100, ty = -100, x = -100, y = -100, scale = 1, targetScale = 1, seen = false, raf = null;
+  function loop(){
+    x += (tx - x) * 0.18; y += (ty - y) * 0.18; scale += (targetScale - scale) * 0.2;
+    ring.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) scale(" + scale.toFixed(3) + ")";
+    if (seen) raf = requestAnimationFrame(loop); else raf = null;
+  }
+  window.addEventListener("pointermove", e => {
+    tx = e.clientX; ty = e.clientY;
+    if (!seen) { seen = true; x = tx; y = ty; ring.style.opacity = "1"; raf = requestAnimationFrame(loop); }
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { seen = false; ring.style.opacity = "0"; targetScale = 1; });
+  document.querySelectorAll("a, button, input[type='range'], [data-cursor]").forEach(el => {
+    const key = el.getAttribute("data-cursor");
+    el.addEventListener("pointerenter", () => {
+      targetScale = key ? 2.1 : 1.55;
+      ring.classList.toggle("is-active", !!key);
+      if (key) label.textContent = (I18N[lang] && I18N[lang][key]) || "";
+    });
+    el.addEventListener("pointerleave", () => { targetScale = 1; ring.classList.remove("is-active"); });
+  });
+})();
+
+/* initial language */
+applyLang(lang);
 
 /* =====================================================================
    THREE.JS HERO — chrome torus knot, warm rim light, drag + scroll.
@@ -905,10 +1443,10 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
       g.save(); g.shadowColor = color; g.shadowBlur = blur;
       g.fillRect(x, 0, w, 512); g.restore();
     }
-    strip(120, 90, "#fff4e0", 60);    // warm key strip
-    strip(560, 46, "#ffffff", 40);    // hard white strip
-    strip(830, 130, "#ff5a26", 70);   // the accent, only as a reflection
-    strip(350, 26, "#cfd8ff", 30);    // faint cool fill (reflection only, never a UI gradient)
+    strip(120, 90, "#fff4e0", 60);
+    strip(560, 46, "#ffffff", 40);
+    strip(830, 130, "#ff5a26", 70);
+    strip(350, 26, "#cfd8ff", 30);
     const tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -924,7 +1462,6 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
   knot.rotation.set(0.55, 0.8, 0);
   scene.add(knot);
 
-  /* Lights: one warm rim (the signature), one dim key. */
   const rim = new THREE.PointLight(0xff5a26, 60, 30);
   rim.position.set(-3.4, 1.6, -2.2);
   scene.add(rim);
@@ -933,16 +1470,19 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
   scene.add(key);
   scene.add(new THREE.AmbientLight(0x22201c, 1));
 
-  /* Drag with inertia */
+  /* Drag with velocity inertia + gentle hover parallax (spring-smoothed) */
   const target = { x: 0.55, y: 0.8 };
   const current = { x: 0.55, y: 0.8 };
-  let dragging = false, lastX = 0, lastY = 0, velY = 0.0016;
+  let dragging = false, lastX = 0, lastY = 0, velY = 0.0016, hoverX = 0, hoverY = 0;
 
   wrap.addEventListener("pointerdown", e => {
     dragging = true; lastX = e.clientX; lastY = e.clientY;
     wrap.setPointerCapture(e.pointerId);
   });
   wrap.addEventListener("pointermove", e => {
+    const r = wrap.getBoundingClientRect();
+    hoverX = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 0.22;
+    hoverY = ((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 0.14;
     if (!dragging) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
@@ -962,7 +1502,6 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
     camera.updateProjectionMatrix();
     if (staticMode) renderOnce();
   }
-
   function renderOnce(){
     knot.rotation.x = current.x; knot.rotation.y = current.y;
     renderer.render(scene, camera);
@@ -972,10 +1511,9 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
   function tick(){
     if (!heroVisible || document.hidden) { rafId = null; return; }
     if (!dragging) { target.y += velY; velY += (0.0016 - velY) * 0.02; }
-    /* Scroll turns the object a little as the hero leaves */
     const scrollTurn = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1) * Math.PI * 0.75;
-    current.x += (target.x - current.x) * 0.06;
-    current.y += ((target.y + scrollTurn) - current.y) * 0.06;
+    current.x += ((target.x + (dragging ? 0 : hoverY)) - current.x) * 0.06;
+    current.y += ((target.y + scrollTurn + (dragging ? 0 : hoverX)) - current.y) * 0.06;
     renderOnce();
     rafId = requestAnimationFrame(tick);
   }
@@ -986,8 +1524,6 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
   function stopLoop(){
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   }
-
-  /* Pause when hero is off-screen */
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       heroVisible = entries[0].isIntersecting;
@@ -997,7 +1533,6 @@ if (track) track.appendChild(track.children[0].cloneNode(true));
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopLoop(); else startLoop();
   });
-
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(wrap);
   window.addEventListener("resize", resize);
   resize();

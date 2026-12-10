@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Maison Atlas — key art">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#0d0d0b"/>
+  <g stroke="#ece7dd" stroke-opacity=".07">
+    <line x1="120" y1="0" x2="120" y2="900"/><line x1="300" y1="0" x2="300" y2="900"/><line x1="480" y1="0" x2="480" y2="900"/>
+    <line x1="660" y1="0" x2="660" y2="900"/><line x1="840" y1="0" x2="840" y2="900"/><line x1="1020" y1="0" x2="1020" y2="900"/>
+  </g>
+  <path d="M-40 300 C220 180 420 420 700 300 C940 198 1080 320 1260 240" fill="none" stroke="#ece7dd" stroke-width="2" stroke-opacity=".55"/>
+  <path d="M-40 360 C240 240 440 480 720 355 C950 252 1090 380 1260 300" fill="none" stroke="#ff5a26" stroke-width="2.5" stroke-opacity=".8"/>
+  <path d="M-40 425 C260 305 460 545 740 415 C960 312 1100 445 1260 365" fill="none" stroke="#ece7dd" stroke-width="2" stroke-opacity=".6"/>
+  <path d="M-40 495 C280 375 480 615 760 480 C970 378 1110 515 1260 435" fill="none" stroke="#ece7dd" stroke-width="2" stroke-opacity=".45"/>
+  <path d="M-40 570 C300 450 500 690 780 550 C980 452 1120 590 1260 510" fill="none" stroke="#ff5a26" stroke-width="2" stroke-opacity=".55"/>
+  <path d="M-40 650 C320 530 520 770 800 625 C990 528 1130 665 1260 585" fill="none" stroke="#ece7dd" stroke-width="2" stroke-opacity=".4"/>
+  <path d="M-40 735 C340 620 540 850 820 700 C1000 605 1140 745 1260 665" fill="none" stroke="#ece7dd" stroke-width="2" stroke-opacity=".3"/>
+  <!-- fold shadows -->
+  <path d="M180 900 C300 640 240 420 420 220 L560 300 C420 520 500 700 420 900 Z" fill="#000" opacity=".45"/>
+  <path d="M760 900 C860 680 800 470 960 260 L1080 340 C950 560 1020 720 940 900 Z" fill="#000" opacity=".4"/>
+  <path d="M420 220 C520 160 660 180 760 120 L820 200 C700 260 540 260 420 220 Z" fill="#ff5a26" opacity=".14"/>
+  <circle cx="905" cy="235" r="7" fill="#ff5a26"/>
+  <circle cx="250" cy="300" r="5" fill="#ece7dd" opacity=".8"/>
+  <rect width="1200" height="900" filter="url(#grain)"/>
+</svg>
